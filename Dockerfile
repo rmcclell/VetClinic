@@ -13,7 +13,7 @@ WORKDIR /app
 # Copy only the files needed for npm install (maximises layer cache)
 COPY package.json package-lock.json ./
 
-RUN npm ci
+RUN npm ci --legacy-peer-deps
 
 # ---------------------------------------------------------------------------
 # Stage 2: Build API + Web
@@ -50,20 +50,24 @@ RUN apk add --no-cache openssl
 COPY package.json package-lock.json ./
 
 # Install production dependencies (includes Prisma CLI & ts-node)
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --legacy-peer-deps
 
 # Copy the built API (NestJS)
 COPY --from=build /app/dist/api ./
 
+# Restore root package.json (dist/api contains a generated package.json without prisma.seed)
+COPY package.json package-lock.json ./
+
 # Copy the built Web (Angular) to a known path the API can serve
 COPY --from=build /app/dist/apps/web/browser ./public
 
-# Copy Prisma schema + migrations
+# Copy Prisma schema + migrations and generate Prisma Client for runtime
 COPY --from=build /app/prisma ./prisma
+RUN npx prisma generate
 
 # Copy entrypoint
 COPY docker/entrypoint.sh /app/entrypoint.sh
-RUN chmod +x /app/entrypoint.sh
+RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
 
 ENV NODE_ENV=production
 ENV PORT=3000

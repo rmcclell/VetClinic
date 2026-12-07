@@ -19,7 +19,9 @@ RUN npm ci --legacy-peer-deps --no-audit --no-fund
 # ---------------------------------------------------------------------------
 # Stage 2: Build API + Web
 # ---------------------------------------------------------------------------
-FROM node:24-alpine AS build
+FROM node:27.0.0-alpha.0.2.0-alpine3.24 AS build
+
+
 
 WORKDIR /app
 
@@ -39,7 +41,7 @@ RUN npx nx build vet-clinic --configuration=production
 # ---------------------------------------------------------------------------
 # Stage 3: Production runtime
 # ---------------------------------------------------------------------------
-FROM node:24-alpine AS production
+FROM node:27.0.0-alpha.0.2.0-alpine3.24 AS production
 
 WORKDIR /app
 

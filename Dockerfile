@@ -13,7 +13,8 @@ WORKDIR /app
 # Copy only the files needed for npm install (maximises layer cache)
 COPY package.json package-lock.json ./
 
-RUN npm ci --legacy-peer-deps
+ENV CYPRESS_INSTALL_BINARY=0
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 # ---------------------------------------------------------------------------
 # Stage 2: Build API + Web
@@ -50,7 +51,7 @@ RUN apk add --no-cache openssl
 COPY package.json package-lock.json ./
 
 # Install production dependencies (includes Prisma CLI & ts-node)
-RUN npm ci --omit=dev --legacy-peer-deps
+RUN npm ci --omit=dev --legacy-peer-deps --no-audit --no-fund
 
 # Copy the built API (NestJS)
 COPY --from=build /app/dist/api ./

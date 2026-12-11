@@ -32,6 +32,7 @@ That's it! Docker handles everything else — Node.js, PostgreSQL, dependencies,
 The entire application (PostgreSQL database, NestJS backend API, and Angular frontend) is packaged as a self-contained Docker Compose stack.
 
 #### Prerequisites
+
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
 
 #### 1. Start the Stack
@@ -52,6 +53,7 @@ The entire application (PostgreSQL database, NestJS backend API, and Angular fro
   ```
 
 **Subsequent Runs (data preserved in Docker volume):**
+
 ```bash
 docker compose up -d
 # or using npm:
@@ -61,6 +63,7 @@ npm run docker:up
 #### 2. Verify Startup & Access the Application
 
 Check the status and logs to ensure the database migrations and server initialization succeeded:
+
 ```bash
 # Check container status
 docker compose ps
@@ -70,18 +73,19 @@ docker compose logs -f app
 ```
 
 Once running, navigate to:
+
 - **Web Application**: [http://localhost:3000](http://localhost:3000)
 - **API Swagger Documentation**: [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
 - **PostgreSQL Database**: Accessible on `localhost:5432` (`user: vetclinic`, `password: vetclinic`, `database: vetclinic`)
 
 #### 3. Common Docker Operations
 
-| Task | Command | npm Shortcut |
-| :--- | :--- | :--- |
-| **Start stack** | `docker compose up -d` | `npm run docker:up` |
-| **Stop stack** (preserves data) | `docker compose stop` or `docker compose down` | `npm run docker:down` |
-| **View logs** | `docker compose logs -f app` | — |
-| **Rebuild after code changes** | `docker compose up -d --build` | `npm run docker:build` |
+| Task                                           | Command                                                  | npm Shortcut           |
+| :--------------------------------------------- | :------------------------------------------------------- | :--------------------- |
+| **Start stack**                                | `docker compose up -d`                                   | `npm run docker:up`    |
+| **Stop stack** (preserves data)                | `docker compose stop` or `docker compose down`           | `npm run docker:down`  |
+| **View logs**                                  | `docker compose logs -f app`                             | —                      |
+| **Rebuild after code changes**                 | `docker compose up -d --build`                           | `npm run docker:build` |
 | **Reset everything** (wipe database & re-seed) | `docker compose down -v && docker compose up -d --build` | `npm run docker:reset` |
 
 ### Option 2: Local Development (Without Docker)
@@ -133,100 +137,118 @@ npm run start:web
 
 ## Screenshots
 
-| View                  | Light Mode                                         | Dark Mode                                        |
-| --------------------- | -------------------------------------------------- | ------------------------------------------------ |
-| **Dashboard**         | ![Light](docs/screenshots/dashboard_light.png)     | ![Dark](docs/screenshots/dashboard_dark.png)     |
-| **Patient Directory** | ![Light](docs/screenshots/patients_light.png)      | ![Dark](docs/screenshots/patients_dark.png)      |
-| **Clinic Settings**   | ![Light](docs/screenshots/settings_light.png)      | ![Dark](docs/screenshots/settings_dark.png)      |
-| **Tasks & Reminders** | ![Light](docs/screenshots/tasks_light.png)         | ![Dark](docs/screenshots/tasks_dark.png)         |
-| **Messages**          | ![Light](docs/screenshots/messages_light.png)      | ![Dark](docs/screenshots/messages_dark.png)      |
-| **Invoices**          | ![Light](docs/screenshots/invoices_light.png)      | ![Dark](docs/screenshots/invoices_dark.png)      |
-| **Appointments**      | ![Light](docs/screenshots/appointments_light.png)  | ![Dark](docs/screenshots/appointments_dark.png)  |
-| **Clients / Clients**  | ![Light](docs/screenshots/clients_light.png)       | ![Dark](docs/screenshots/clients_dark.png)       |
-| **User Settings**     | ![Light](docs/screenshots/user_settings_light.png) | ![Dark](docs/screenshots/user_settings_dark.png) |
+Desktop captures use `1280x800` (`_desktop_1280x800_light.png` / `_desktop_1280x800_dark.png`).
+
+| View                  | Light Mode                                                          | Dark Mode                                                         |
+| --------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- | --------- |
+| **Dashboard**         | ![Light](docs/screenshots/dashboard_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/dashboard_desktop_1280x800_dark.png)     |
+| **Patient Directory** | ![Light](docs/screenshots/patients_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patients_desktop_1280x800_dark.png)      |
+| **Clinic Settings**   | ![Light](docs/screenshots/settings_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/settings_desktop_1280x800_dark.png)      |
+| **Tasks & Reminders** | ![Light](docs/screenshots/tasks_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/tasks_desktop_1280x800_dark.png)         |
+| **Messages**          | ![Light](docs/screenshots/messages_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/messages_desktop_1280x800_dark.png)      |
+| **Invoices**          | ![Light](docs/screenshots/invoices_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/invoices_desktop_1280x800_dark.png)      |
+| **Appointments**      | ![Light](docs/screenshots/appointments_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/appointments_desktop_1280x800_dark.png)  |
+| **Clients**           | ![Light](docs/screenshots/clients_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/clients_desktop_1280x800_dark.png)       |
+| **User Settings**     | ![Light](docs/screenshots/user_settings_desktop_1280x800_light.png) | ![Dark](docs/screenshots/user_settings_desktop_1280x800_dark.png) | [cite: 1] |
 
 ### Patient Details
 
 The patient details view features a route-based tab navigation system for comprehensive records.
 
-| Tab                 | Light Mode                                                 | Dark Mode                                                |
-| ------------------- | ---------------------------------------------------------- | -------------------------------------------------------- |
-| **Medical History** | ![Light](docs/screenshots/patient_history_light.png)       | ![Dark](docs/screenshots/patient_history_dark.png)       |
-| **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_light.png)  | ![Dark](docs/screenshots/patient_vaccinations_dark.png)  |
-| **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_light.png) | ![Dark](docs/screenshots/patient_prescriptions_dark.png) |
-| **Appointments**    | ![Light](docs/screenshots/patient_appointments_light.png)  | ![Dark](docs/screenshots/patient_appointments_dark.png)  |
-| **Boarding**        | ![Light](docs/screenshots/patient_boarding_light.png)      | ![Dark](docs/screenshots/patient_boarding_dark.png)      |
-| **Tasks**           | ![Light](docs/screenshots/patient_tasks_light.png)         | ![Dark](docs/screenshots/patient_tasks_dark.png)         |
-| **Estimates**       | ![Light](docs/screenshots/patient_estimates_light.png)     | ![Dark](docs/screenshots/patient_estimates_dark.png)     |
-| **Forms**           | ![Light](docs/screenshots/patient_forms_light.png)         | ![Dark](docs/screenshots/patient_forms_dark.png)         |
-| **Invoices**        | ![Light](docs/screenshots/patient_invoices_light.png)      | ![Dark](docs/screenshots/patient_invoices_dark.png)      |
-| **Labs**            | ![Light](docs/screenshots/patient_labs_light.png)          | ![Dark](docs/screenshots/patient_labs_dark.png)          |
-| **Reminders**       | ![Light](docs/screenshots/patient_reminders_light.png)     | ![Dark](docs/screenshots/patient_reminders_dark.png)     |
+| Tab                 | Light Mode                                                                  | Dark Mode                                                                 |
+| ------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------- |
+| **Medical History** | ![Light](docs/screenshots/patient_history_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/patient_history_desktop_1280x800_dark.png)       |
+| **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_vaccinations_desktop_1280x800_dark.png)  |
+| **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_desktop_1280x800_light.png) | ![Dark](docs/screenshots/patient_prescriptions_desktop_1280x800_dark.png) |
+| **Appointments**    | ![Light](docs/screenshots/patient_appointments_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_appointments_desktop_1280x800_dark.png)  |
+| **Boarding**        | ![Light](docs/screenshots/patient_boarding_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_boarding_desktop_1280x800_dark.png)      |
+| **Tasks**           | ![Light](docs/screenshots/patient_tasks_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_tasks_desktop_1280x800_dark.png)         |
+| **Estimates**       | ![Light](docs/screenshots/patient_estimates_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_estimates_desktop_1280x800_dark.png)     |
+| **Forms**           | ![Light](docs/screenshots/patient_forms_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_forms_desktop_1280x800_dark.png)         |
+| **Invoices**        | ![Light](docs/screenshots/patient_invoices_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_invoices_desktop_1280x800_dark.png)      |
+| **Labs**            | ![Light](docs/screenshots/patient_labs_desktop_1280x800_light.png)          | ![Dark](docs/screenshots/patient_labs_desktop_1280x800_dark.png)          |
+| **Reminders**       | ![Light](docs/screenshots/patient_reminders_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_desktop_1280x800_dark.png)     | [cite: 1] |
 
 ### Patient Management Dialogs (Add Record)
 
 Standardized modals for adding records across all patient sub-sections.
 
-| Section             | Light Mode                                                   | Dark Mode                                                    |
-| ------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| **Medical History** | ![Light](docs/screenshots/patient_history_add_light.png)     | ![Dark](docs/screenshots/patient_history_add_dark.png)       |
-| **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_add_light.png)| ![Dark](docs/screenshots/patient_vaccinations_add_dark.png)  |
-| **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_add_light.png)| ![Dark](docs/screenshots/patient_prescriptions_add_dark.png)|
-| **Appointments**    | ![Light](docs/screenshots/patient_appointments_add_light.png)| ![Dark](docs/screenshots/patient_appointments_add_dark.png)  |
-| **Boarding**        | ![Light](docs/screenshots/patient_boarding_add_light.png)    | ![Dark](docs/screenshots/patient_boarding_add_dark.png)      |
-| **Tasks**           | ![Light](docs/screenshots/patient_tasks_add_light.png)       | ![Dark](docs/screenshots/patient_tasks_add_dark.png)         |
-| **Estimates**       | ![Light](docs/screenshots/patient_estimates_add_light.png)   | ![Dark](docs/screenshots/patient_estimates_add_dark.png)     |
-| **Forms**           | ![Light](docs/screenshots/patient_forms_add_light.png)       | ![Dark](docs/screenshots/patient_forms_add_dark.png)         |
-| **Invoices**        | ![Light](docs/screenshots/patient_invoices_add_light.png)    | ![Dark](docs/screenshots/patient_invoices_add_dark.png)      |
-| **Labs**            | ![Light](docs/screenshots/patient_labs_add_light.png)        | ![Dark](docs/screenshots/patient_labs_add_dark.png)          |
-| **Reminders**       | ![Light](docs/screenshots/patient_reminders_add_light.png)   | ![Dark](docs/screenshots/patient_reminders_add_dark.png)     |
+| Section             | Light Mode                                                                      | Dark Mode                                                                     |
+| ------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------- |
+| **Medical History** | ![Light](docs/screenshots/patient_history_add_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/patient_history_add_desktop_1280x800_dark.png)       |
+| **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_add_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_vaccinations_add_desktop_1280x800_dark.png)  |
+| **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_add_desktop_1280x800_light.png) | ![Dark](docs/screenshots/patient_prescriptions_add_desktop_1280x800_dark.png) |
+| **Appointments**    | ![Light](docs/screenshots/patient_appointments_add_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_appointments_add_desktop_1280x800_dark.png)  |
+| **Boarding**        | ![Light](docs/screenshots/patient_boarding_add_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_boarding_add_desktop_1280x800_dark.png)      |
+| **Tasks**           | ![Light](docs/screenshots/patient_tasks_add_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_tasks_add_desktop_1280x800_dark.png)         |
+| **Estimates**       | ![Light](docs/screenshots/patient_estimates_add_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_estimates_add_desktop_1280x800_dark.png)     |
+| **Forms**           | ![Light](docs/screenshots/patient_forms_add_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_forms_add_desktop_1280x800_dark.png)         |
+| **Invoices**        | ![Light](docs/screenshots/patient_invoices_add_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_invoices_add_desktop_1280x800_dark.png)      |
+| **Labs**            | ![Light](docs/screenshots/patient_labs_add_desktop_1280x800_light.png)          | ![Dark](docs/screenshots/patient_labs_add_desktop_1280x800_dark.png)          |
+| **Reminders**       | ![Light](docs/screenshots/patient_reminders_add_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_add_desktop_1280x800_dark.png)     | [cite: 1] |
 
 ### Patient Management Dialogs (Print / Report)
 
 Standardized modals for generating reports and printing.
 
-| Section             | Light Mode                                                     | Dark Mode                                                      |
-| ------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| **Medical History** | ![Light](docs/screenshots/patient_history_print_light.png)     | ![Dark](docs/screenshots/patient_history_print_dark.png)       |
-| **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_print_light.png)| ![Dark](docs/screenshots/patient_vaccinations_print_dark.png)  |
-| **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_print_light.png)| ![Dark](docs/screenshots/patient_prescriptions_print_dark.png)|
-| **Appointments**    | ![Light](docs/screenshots/patient_appointments_print_light.png)| ![Dark](docs/screenshots/patient_appointments_print_dark.png)  |
-| **Boarding**        | ![Light](docs/screenshots/patient_boarding_print_light.png)    | ![Dark](docs/screenshots/patient_boarding_print_dark.png)      |
-| **Tasks**           | ![Light](docs/screenshots/patient_tasks_print_light.png)       | ![Dark](docs/screenshots/patient_tasks_print_dark.png)         |
-| **Estimates**       | ![Light](docs/screenshots/patient_estimates_print_light.png)   | ![Dark](docs/screenshots/patient_estimates_print_dark.png)     |
-| **Forms**           | ![Light](docs/screenshots/patient_forms_print_light.png)       | ![Dark](docs/screenshots/patient_forms_print_dark.png)         |
-| **Invoices**        | ![Light](docs/screenshots/patient_invoices_print_light.png)    | ![Dark](docs/screenshots/patient_invoices_print_dark.png)      |
-| **Labs**            | ![Light](docs/screenshots/patient_labs_print_light.png)        | ![Dark](docs/screenshots/patient_labs_print_dark.png)          |
-| **Reminders**       | ![Light](docs/screenshots/patient_reminders_print_light.png)   | ![Dark](docs/screenshots/patient_reminders_print_dark.png)     |
+| Section             | Light Mode                                                                        | Dark Mode                                                                       |
+| ------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------- |
+| **Medical History** | ![Light](docs/screenshots/patient_history_print_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/patient_history_print_desktop_1280x800_dark.png)       |
+| **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_print_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_vaccinations_print_desktop_1280x800_dark.png)  |
+| **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_print_desktop_1280x800_light.png) | ![Dark](docs/screenshots/patient_prescriptions_print_desktop_1280x800_dark.png) |
+| **Appointments**    | ![Light](docs/screenshots/patient_appointments_print_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_appointments_print_desktop_1280x800_dark.png)  |
+| **Boarding**        | ![Light](docs/screenshots/patient_boarding_print_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_boarding_print_desktop_1280x800_dark.png)      |
+| **Tasks**           | ![Light](docs/screenshots/patient_tasks_print_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_tasks_print_desktop_1280x800_dark.png)         |
+| **Estimates**       | ![Light](docs/screenshots/patient_estimates_print_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_estimates_print_desktop_1280x800_dark.png)     |
+| **Forms**           | ![Light](docs/screenshots/patient_forms_print_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_forms_print_desktop_1280x800_dark.png)         |
+| **Invoices**        | ![Light](docs/screenshots/patient_invoices_print_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_invoices_print_desktop_1280x800_dark.png)      |
+| **Labs**            | ![Light](docs/screenshots/patient_labs_print_desktop_1280x800_light.png)          | ![Dark](docs/screenshots/patient_labs_print_desktop_1280x800_dark.png)          |
+| **Reminders**       | ![Light](docs/screenshots/patient_reminders_print_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_print_desktop_1280x800_dark.png)     | [cite: 1] |
 
 ### Client Details
 
 The client details view provides a comprehensive overview of client records with tabbed navigation.
 
-| Tab              | Light Mode                                               | Dark Mode                                              |
-| ---------------- | -------------------------------------------------------- | ------------------------------------------------------ |
-| **Client Info**  | ![Light](docs/screenshots/client_info_light.png)         | ![Dark](docs/screenshots/client_info_dark.png)         |
-| **Patients**     | ![Light](docs/screenshots/client_patients_light.png)     | ![Dark](docs/screenshots/client_patients_dark.png)     |
-| **Financial**    | ![Light](docs/screenshots/client_financial_light.png)    | ![Dark](docs/screenshots/client_financial_dark.png)    |
-| **Appointments** | ![Light](docs/screenshots/client_appointments_light.png) | ![Dark](docs/screenshots/client_appointments_dark.png) |
-| **Boarding**     | ![Light](docs/screenshots/client_boarding_light.png)     | ![Dark](docs/screenshots/client_boarding_dark.png)     |
-| **Tasks**        | ![Light](docs/screenshots/client_tasks_light.png)        | ![Dark](docs/screenshots/client_tasks_dark.png)        |
-| **Reminders**    | ![Light](docs/screenshots/client_reminders_light.png)    | ![Dark](docs/screenshots/client_reminders_dark.png)    |
-| **Forms**        | ![Light](docs/screenshots/client_forms_light.png)        | ![Dark](docs/screenshots/client_forms_dark.png)        |
-| **Messaging**    | ![Light](docs/screenshots/client_messaging_light.png)    | ![Dark](docs/screenshots/client_messaging_dark.png)    |
+| Tab              | Light Mode                                                                | Dark Mode                                                               |
+| ---------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------- |
+| **Client Info**  | ![Light](docs/screenshots/client_info_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/client_info_desktop_1280x800_dark.png)         |
+| **Patients**     | ![Light](docs/screenshots/client_patients_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/client_patients_desktop_1280x800_dark.png)     |
+| **Financial**    | ![Light](docs/screenshots/client_financial_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_financial_desktop_1280x800_dark.png)    |
+| **Appointments** | ![Light](docs/screenshots/client_appointments_desktop_1280x800_light.png) | ![Dark](docs/screenshots/client_appointments_desktop_1280x800_dark.png) |
+| **Boarding**     | ![Light](docs/screenshots/client_boarding_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/client_boarding_desktop_1280x800_dark.png)     |
+| **Tasks**        | ![Light](docs/screenshots/client_tasks_desktop_1280x800_light.png)        | ![Dark](docs/screenshots/client_tasks_desktop_1280x800_dark.png)        |
+| **Reminders**    | ![Light](docs/screenshots/client_reminders_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_reminders_desktop_1280x800_dark.png)    |
+| **Forms**        | ![Light](docs/screenshots/client_forms_desktop_1280x800_light.png)        | ![Dark](docs/screenshots/client_forms_desktop_1280x800_dark.png)        |
+| **Messaging**    | ![Light](docs/screenshots/client_messaging_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_messaging_desktop_1280x800_dark.png)    | [cite: 1] |
 
 ### Client Management Dialogs (Add Record)
 
-| Section             | Light Mode                                                 | Dark Mode                                                |
-| ------------------- | ---------------------------------------------------------- | -------------------------------------------------------- |
-| **Patients**        | ![Light](docs/screenshots/client_patients_add_light.png)   | ![Dark](docs/screenshots/client_patients_add_dark.png)   |
-| **Financial**       | ![Light](docs/screenshots/client_financial_add_light.png)  | ![Dark](docs/screenshots/client_financial_add_dark.png)  |
-| **Appointments**    | ![Light](docs/screenshots/client_appointments_add_light.png)| ![Dark](docs/screenshots/client_appointments_add_dark.png)|
-| **Boarding**        | ![Light](docs/screenshots/client_boarding_add_light.png)   | ![Dark](docs/screenshots/client_boarding_add_dark.png)   |
-| **Tasks**           | ![Light](docs/screenshots/client_tasks_add_light.png)      | ![Dark](docs/screenshots/client_tasks_add_dark.png)      |
-| **Reminders**       | ![Light](docs/screenshots/client_reminders_add_light.png)  | ![Dark](docs/screenshots/client_reminders_add_dark.png)  |
-| **Forms**           | ![Light](docs/screenshots/client_forms_add_light.png)      | ![Dark](docs/screenshots/client_forms_add_dark.png)      |
-| **Messaging**       | ![Light](docs/screenshots/client_messaging_add_light.png)  | ![Dark](docs/screenshots/client_messaging_add_dark.png)  |
+| Section          | Light Mode                                                                    | Dark Mode                                                                   |
+| ---------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
+| **Patients**     | ![Light](docs/screenshots/client_patients_add_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/client_patients_add_desktop_1280x800_dark.png)     |
+| **Financial**    | ![Light](docs/screenshots/client_financial_add_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_financial_add_desktop_1280x800_dark.png)    |
+| **Appointments** | ![Light](docs/screenshots/client_appointments_add_desktop_1280x800_light.png) | ![Dark](docs/screenshots/client_appointments_add_desktop_1280x800_dark.png) |
+| **Boarding**     | ![Light](docs/screenshots/client_boarding_add_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/client_boarding_add_desktop_1280x800_dark.png)     |
+| **Tasks**        | ![Light](docs/screenshots/client_tasks_add_desktop_1280x800_light.png)        | ![Dark](docs/screenshots/client_tasks_add_desktop_1280x800_dark.png)        |
+| **Reminders**    | ![Light](docs/screenshots/client_reminders_add_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_reminders_add_desktop_1280x800_dark.png)    |
+| **Forms**        | ![Light](docs/screenshots/client_forms_add_desktop_1280x800_light.png)        | ![Dark](docs/screenshots/client_forms_add_desktop_1280x800_dark.png)        |
+| **Messaging**    | ![Light](docs/screenshots/client_messaging_add_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_messaging_add_desktop_1280x800_dark.png)    | [cite: 1] |
+
+### Responsive Audit (Phone & Tablet)
+
+Standardized phone and tablet captures (`<route>_<orientation>_<width>x<height>_<theme>.png`) in portrait and landscape orientations:
+
+- **Phone Portrait**: `390x844` (`phone_portrait_390x844`)
+- **Phone Landscape**: `844x390` (`phone_landscape_844x390`)
+- **Tablet Portrait**: `768x1024` (`tablet_portrait_768x1024`)
+- **Tablet Landscape**: `1024x768` (`tablet_landscape_1024x768`)
+
+| View (Light Mode) | Phone Portrait (`390x844`)                                                        | Phone Landscape (`844x390`)                                                         | Tablet Portrait (`768x1024`)                                                         | Tablet Landscape (`1024x768`)                                                          |
+| ----------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| **Dashboard**     | ![Phone Portrait](docs/screenshots/dashboard_phone_portrait_390x844_light.png)    | ![Phone Landscape](docs/screenshots/dashboard_phone_landscape_844x390_light.png)    | ![Tablet Portrait](docs/screenshots/dashboard_tablet_portrait_768x1024_light.png)    | ![Tablet Landscape](docs/screenshots/dashboard_tablet_landscape_1024x768_light.png)    |
+| **Patients**      | ![Phone Portrait](docs/screenshots/patients_phone_portrait_390x844_light.png)     | ![Phone Landscape](docs/screenshots/patients_phone_landscape_844x390_light.png)     | ![Tablet Portrait](docs/screenshots/patients_tablet_portrait_768x1024_light.png)     | ![Tablet Landscape](docs/screenshots/patients_tablet_landscape_1024x768_light.png)     |
+| **Clients**       | ![Phone Portrait](docs/screenshots/clients_phone_portrait_390x844_light.png)      | ![Phone Landscape](docs/screenshots/clients_phone_landscape_844x390_light.png)      | ![Tablet Portrait](docs/screenshots/clients_tablet_portrait_768x1024_light.png)      | ![Tablet Landscape](docs/screenshots/clients_tablet_landscape_1024x768_light.png)      |
+| **Appointments**  | ![Phone Portrait](docs/screenshots/appointments_phone_portrait_390x844_light.png) | ![Phone Landscape](docs/screenshots/appointments_phone_landscape_844x390_light.png) | ![Tablet Portrait](docs/screenshots/appointments_tablet_portrait_768x1024_light.png) | ![Tablet Landscape](docs/screenshots/appointments_tablet_landscape_1024x768_light.png) |
 
 ## Authentication & Role-Based Access Control
 
@@ -234,36 +256,36 @@ The application uses **JWT-based authentication** with role-based access control
 
 ### Login Page
 
-| Login Screen | Quick-Fill Role Selection |
-| ------------ | ------------------------- |
+| Login Screen                                        | Quick-Fill Role Selection                               |
+| --------------------------------------------------- | ------------------------------------------------------- |
 | ![Login Page](docs/screenshots/auth_login_page.png) | ![Login Filled](docs/screenshots/auth_login_filled.png) |
 
 ### Authenticated Dashboard
 
-| Full App Layout (Admin view with Settings) | Toolbar with User Info |
-| ------------------------------------------ | ---------------------- |
+| Full App Layout (Admin view with Settings)          | Toolbar with User Info                                            |
+| --------------------------------------------------- | ----------------------------------------------------------------- |
 | ![App Layout](docs/screenshots/auth_app_layout.png) | ![Dashboard Toolbar](docs/screenshots/auth_dashboard_toolbar.png) |
 
 ### User Roles
 
-| Role | Label | Permissions |
-| :--- | :---- | :---------- |
-| `OFFICE_ADMIN` | Office Admin | Full access: all data, clinic settings, user management |
-| `DOCTOR` | Veterinarian | Clinical data: patients, appointments, medical history |
-| `TECH` | Vet Technician | Patient data read/write; no settings access |
-| `CLIENT` | Client | Client portal access (future feature) |
+| Role           | Label          | Permissions                                             |
+| :------------- | :------------- | :------------------------------------------------------ |
+| `OFFICE_ADMIN` | Office Admin   | Full access: all data, clinic settings, user management |
+| `DOCTOR`       | Veterinarian   | Clinical data: patients, appointments, medical history  |
+| `TECH`         | Vet Technician | Patient data read/write; no settings access             |
+| `CLIENT`       | Client         | Client portal access (future feature)                   |
 
 ### Development Test Accounts
 
 All accounts use password: **`Password123!`**
 
-| Role | Email |
-| :--- | :---- |
-| Office Admin | `admin@springfieldvet.com` |
-| Veterinarian | `dr.smith@springfieldvet.com` |
-| Veterinarian | `dr.johnson@springfieldvet.com` |
-| Vet Technician | `tech@springfieldvet.com` |
-| Client | `sarah.johnson@email.com` |
+| Role           | Email                           |
+| :------------- | :------------------------------ |
+| Office Admin   | `admin@springfieldvet.com`      |
+| Veterinarian   | `dr.smith@springfieldvet.com`   |
+| Veterinarian   | `dr.johnson@springfieldvet.com` |
+| Vet Technician | `tech@springfieldvet.com`       |
+| Client         | `sarah.johnson@email.com`       |
 
 > **Note:** The login page includes **Quick-Fill buttons** for each role to simplify local development and testing.
 
@@ -276,12 +298,12 @@ The Swagger UI at `/api-docs` supports full JWT authentication:
 3. Click the **Authorize 🔓** button in Swagger and paste the token.
 4. All subsequent Swagger requests will include `Authorization: Bearer <token>`.
 
-```bash
+````bash
 # Example login request
 curl -X POST http://localhost:3000/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "admin@springfieldvet.com", "password": "Password123!"}'
-```
+```[cite: 1]
 
 ## Tools & Documentation
 
@@ -299,8 +321,16 @@ To refresh all screenshots:
 1. Ensure the application is running (`npm start`).
 2. Run the generation script:
    ```bash
+   # Desktop (1280x800)
    node docs/maintenance/generate_screenshots.js
-   ```
+
+   # Phone & tablet portrait/landscape audit
+   node docs/maintenance/generate_screenshots.js --responsive
+
+   # Desktop + phone & tablet audit
+   node docs/maintenance/generate_screenshots.js --all
+
+````
 
 This script uses Playwright to:
 

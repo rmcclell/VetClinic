@@ -97,7 +97,7 @@ function buildScreenshotFilename(routeName, viewport, theme) {
   return `${routeName}_${viewport.id}_${viewport.width}x${viewport.height}_${theme}.png`;
 }
 
-sync function ensureAuthenticated(page) {
+async function ensureAuthenticated(page) {
   // Give Angular a moment to run authGuard redirect if unauthenticated
   await page.waitForTimeout(300);
 

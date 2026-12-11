@@ -5,14 +5,86 @@ const fs = require('fs');
 // Configurations
 const BASE_URL = 'http://localhost:4200';
 const CLIENT_ID = 1;
-const PATIENT_ID = 1; 
+const PATIENT_ID = 1;
 const OUTPUT_DIR = path.join(process.cwd(), 'docs', 'screenshots');
 
 if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 }
 
+const VIEWPORTS = {
+  desktop: { id: 'desktop', width: 1280, height: 800, isMobile: false, hasTouch: false, deviceScaleFactor: 2 },
+  phonePortrait: { id: 'phone_portrait', width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  phoneLandscape: { id: 'phone_landscape', width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  tabletPortrait: { id: 'tablet_portrait', width: 768, height: 1024, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  tabletLandscape: { id: 'tablet_landscape', width: 1024, height: 768, isMobile: false, hasTouch: true, deviceScaleFactor: 2 },
+};
+
+const RESPONSIVE_VIEWPORTS = [
+  VIEWPORTS.phonePortrait,
+  VIEWPORTS.phoneLandscape,
+  VIEWPORTS.tabletPortrait,
+  VIEWPORTS.tabletLandscape,
+];
+
+// CLI flags:
+//   node docs/maintenance/generate_screenshots.js              -> desktop only
+//   node docs/maintenance/generate_screenshots.js --responsive -> phone & tablet portrait/landscape
+//   node docs/maintenance/generate_screenshots.js --all        -> desktop + phone & tablet portrait/landscape
+const args = process.argv.slice(2);
+const runResponsive = args.includes('--responsive') || args.includes('--all');
+const runDesktop = !args.includes('--responsive') || args.includes('--all');
+const activeViewports = [
+  ...(runDesktop ? [VIEWPORTS.desktop] : []),
+  ...(runResponsive ? RESPONSIVE_VIEWPORTS : []),
+];
+
+const RESPONSIVE_ROUTE_NAMES = new Set([
+  'dashboard',
+  'patients',
+  'clients',
+  'settings',
+  'tasks',
+  'messages',
+  'invoices',
+  'appointments',
+  'patient_history',
+  'patient_history_add',
+  'patient_history_print',
+  'patient_appointments',
+  'patient_invoices',
+  'client_info',
+  'client_patients',
+  'client_patients_add',
+  'client_financial',
+  'user_settings',
+]);
+
 // --- RICH MOCK DATA ---
+// Base64url-encoded {"alg":"HS256","typ":"JWT"}.{"sub":"1","email":"admin@springfieldvet.com","role":"OFFICE_ADMIN","roles":["OFFICE_ADMIN"],"exp":4102444800}.signature
+const MOCK_JWT =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.' +
+  'eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBzcHJpbmdmaWVsZHZldC5jb20iLCJyb2xlIjoiT0ZGSUNFX0FETUlOIiwiY29uZmlnIjoxLCJleHAiOjQxMDI0NDQ4MDB9.' +
+  'mock-signature-for-local-screenshot-audit';
+
+const MOCK_USER = {
+  id: 1,
+  email: 'admin@springfieldvet.com',
+  firstName: 'Admin',
+  lastName: 'User',
+  name: 'Admin User',
+  role: 'OFFICE_ADMIN',
+  roles: ['OFFICE_ADMIN'],
+  active: true,
+};
+
+const MOCK_AUTH_RESPONSE = {
+  access_token: MOCK_JWT,
+  accessToken: MOCK_JWT,
+  token: MOCK_JWT,
+  user: MOCK_USER,
+};
+
 const MOCK_CONFIG = { id: 1, name: 'Springfield Vet Clinic', logoUrl: null, units: 'imperial', taxRate: 8.5, currency: 'USD' };
 const MOCK_PATIENT = { id: 1, name: 'Luna', species: 'Cat', breed: 'Siamese', sex: 'Female', weight: 8.5, microchipNumber: '985112000123456', color: 'Seal Point', birthDate: '2020-05-15', clientId: 1, photoUrl: null, client: { id: 1, firstName: 'Sarah', lastName: 'Jenkins', phone: '555-0123' } };
 const MOCK_CLIENT = { id: 1, firstName: 'Sarah', lastName: 'Jenkins', email: 'sarah.j@example.com', phone: '555-0123', active: true, address: '123 Maple St, Springfield', patients: [MOCK_PATIENT] };
@@ -20,12 +92,58 @@ const MOCK_HISTORY = [{ id: 1, type: 'SOAP', status: 'Locked', date: '2024-01-15
 const MOCK_VACCINATIONS = [{ id: 1, name: 'Rabies 3yr', date: '2024-01-15', dueDate: '2027-01-15', status: 'Current' }];
 const MOCK_INVOICES = [{ id: 1, invoiceNumber: 'INV-1001', date: '2024-01-15', description: 'Wellness Exam', status: 'Paid', amount: 85.00, items: [] }];
 
+function buildScreenshotFilename(routeName, viewport, theme) {
+  // Always includes viewport id, dimensions, and theme so files never collide
+  return `${routeName}_${viewport.id}_${viewport.width}x${viewport.height}_${theme}.png`;
+}
+
+sync function ensureAuthenticated(page) {
+  // Give Angular a moment to run authGuard redirect if unauthenticated
+  await page.waitForTimeout(300);
+
+  const isLoginScreen =
+    page.url().includes('login') ||
+    (await page.locator('button', { hasText: /Sign In/i }).count()) > 0;
+
+  if (!isLoginScreen) return;
+
+  // Click the "Office Admin" quick-fill card if visible, then click "Sign In"
+  const officeAdminBtn = page.locator('button, [role="button"], .cursor-pointer', {
+    hasText: /Office Admin/i,
+  }).first();
+
+  if ((await officeAdminBtn.count()) > 0) {
+    await officeAdminBtn.click();
+  }
+
+  const signInBtn = page.locator('button', { hasText: /Sign In/i }).first();
+  if ((await signInBtn.count()) > 0) {
+    await signInBtn.click();
+    await page.waitForURL((url) => !url.toString().includes('login'), { timeout: 10000 }).catch(() => {});
+  }
+}
+
 async function setupMocks(page) {
   const fulfill = (d) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(d) });
-  await page.route('**/api/**', r => r.fulfill(fulfill([])));
+
+  await page.route('**/api/**', (route) => {
+    const url = route.request().url();
+    if (url.includes('auth') || url.includes('user') || url.includes('session') || url.includes('me')) {
+      console.log(`      [API Auth/User] ${route.request().method()} ${url}`);
+    }
+    return route.fulfill(fulfill([]));
+  });
+
+  await page.route('**/api/auth/me', r => r.fulfill(fulfill(MOCK_USER)));
+  await page.route('**/api/auth/profile', r => r.fulfill(fulfill(MOCK_USER)));
+  await page.route('**/api/auth/session', r => r.fulfill(fulfill(MOCK_AUTH_RESPONSE)));
+  await page.route('**/api/auth/refresh', r => r.fulfill(fulfill(MOCK_AUTH_RESPONSE)));
+  await page.route('**/api/auth/login', r => r.fulfill(fulfill(MOCK_AUTH_RESPONSE)));
+  await page.route('**/api/users/me', r => r.fulfill(fulfill(MOCK_USER)));
+
   await page.route('**/api/config', r => r.fulfill(fulfill(MOCK_CONFIG)));
   await page.route(url => url.pathname.includes('/patients/1'), r => r.fulfill(fulfill(MOCK_PATIENT)));
-  await page.route(url => url.pathname.includes('/clients/1') || url.pathname.includes('/clients/1'), r => r.fulfill(fulfill(MOCK_CLIENT)));
+  await page.route(url => url.pathname.includes('/clients/1'), r => r.fulfill(fulfill(MOCK_CLIENT)));
   await page.route(url => url.pathname.endsWith('/patients'), r => r.fulfill(fulfill([MOCK_PATIENT])));
   await page.route(url => url.pathname.endsWith('/clients'), r => r.fulfill(fulfill([MOCK_CLIENT])));
   await page.route('**/history', r => r.fulfill(fulfill(MOCK_HISTORY)));
@@ -33,15 +151,20 @@ async function setupMocks(page) {
   await page.route('**/invoices', r => r.fulfill(fulfill(MOCK_INVOICES)));
 }
 
-async function captureRoute(browserState, route, theme) {
+async function captureRoute(browserState, route, theme, viewport) {
   if (!browserState.browser || !browserState.browser.isConnected()) {
-    browserState.browser = await chromium.launch({ 
+    browserState.browser = await chromium.launch({
       headless: true,
-      args: ['--disable-dev-shm-usage', '--no-sandbox']
+      args: ['--disable-dev-shm-usage', '--no-sandbox'],
     });
   }
 
-  const context = await browserState.browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+  const context = await browserState.browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    isMobile: viewport.isMobile,
+    hasTouch: viewport.hasTouch,
+    deviceScaleFactor: viewport.deviceScaleFactor,
+  });
   const page = await context.newPage();
 
   try {
@@ -51,14 +174,28 @@ async function captureRoute(browserState, route, theme) {
       else if (msg.type() === 'error') console.log(`      [Browser error] ${msg.text()}`);
     });
 
-    await page.addInitScript(({t}) => {
+    await page.addInitScript(({ t, user, jwt }) => {
       window.localStorage.setItem('user-theme', t);
-      window.localStorage.setItem('auth_token', 'mock-token');
-    }, {t: theme});
+      window.localStorage.setItem('theme', t);
+      window.localStorage.setItem('auth_token', jwt);
+      window.localStorage.setItem('access_token', jwt);
+      window.localStorage.setItem('token', jwt);
+      window.localStorage.setItem('currentUser', JSON.stringify(user));
+      window.localStorage.setItem('user', JSON.stringify(user));
+      window.sessionStorage.setItem('auth_token', jwt);
+      window.sessionStorage.setItem('access_token', jwt);
+      window.sessionStorage.setItem('currentUser', JSON.stringify(user));
+    }, { t: theme, user: MOCK_USER, jwt: MOCK_JWT });
 
-    console.log(`  -> ${route.name}`);
+    console.log(`  -> ${route.name} [${viewport.id} ${viewport.width}x${viewport.height}]`);
     await page.goto(`${BASE_URL}${route.path}`, { waitUntil: 'load', timeout: 30000 });
-    
+
+    await ensureAuthenticated(page);
+
+    if (!page.url().endsWith(route.path)) {
+      await page.goto(`${BASE_URL}${route.path}`, { waitUntil: 'load', timeout: 30000 });
+    }
+
     await page.evaluate((t) => {
       if (t === 'dark') {
         document.documentElement.classList.add('dark-theme', 'dark');
@@ -80,11 +217,10 @@ async function captureRoute(browserState, route, theme) {
       'tasks': 'app-tasks-page',
       'messages': 'app-messages-page',
       'invoices': 'app-invoices-page',
-      'appointments': 'app-appointments-page'
+      'appointments': 'app-appointments-page',
     };
 
     const markerKey = route.name.replace(/_(add|print)$/, '');
-    // Dynamically match tabs to their component tags
     let marker = componentMarkers[markerKey];
     if (!marker && markerKey.startsWith('patient_')) {
       const tabName = markerKey.replace('patient_', '');
@@ -101,19 +237,16 @@ async function captureRoute(browserState, route, theme) {
       const comp = document.querySelector(args.marker);
       const spinner = document.querySelector('mat-spinner, .mat-mdc-progress-spinner, .loading-spinner');
       const isVisible = comp && (!spinner || spinner.offsetWidth === 0);
-      
-      // Strict content check
+
       let hasContent = false;
       if (comp) {
         if (args.isTable) {
-          // Require at least one row in the table, or the no-data row, or a card
           hasContent = !!comp.querySelector('mat-row, tr.mat-mdc-row, tbody tr, tr.mat-mdc-no-data-row, mat-card, .grid');
         } else {
-          // General content markers
           hasContent = !!comp.querySelector('mat-card, .grid, .p-6, h1, h2');
         }
       }
-      
+
       if (!isVisible || !hasContent) {
         console.log(`Syncing ${args.name}: Marker=${args.marker}, Visible=${!!isVisible}, Content=${hasContent}`);
       }
@@ -124,15 +257,23 @@ async function captureRoute(browserState, route, theme) {
 
     if (route.action) {
       await route.action(page);
-      await page.waitForTimeout(1000); // Wait for dialog animation
+      await page.waitForTimeout(1000);
     }
 
-    await page.waitForTimeout(2000); 
+    await page.waitForTimeout(2000);
     await page.mouse.move(0, 0);
-    await page.screenshot({ path: path.join(OUTPUT_DIR, `${route.name}_${theme}.png`) });
 
+    const overflowPx = await page.evaluate(() => {
+      return Math.ceil(document.documentElement.scrollWidth - window.innerWidth);
+    });
+    if (overflowPx > 0) {
+      console.warn(`    [Overflow +${overflowPx}px] ${route.name} @ ${viewport.id} (${viewport.width}x${viewport.height}) [${theme}]`);
+    }
+
+    const filename = buildScreenshotFilename(route.name, viewport, theme);
+    await page.screenshot({ path: path.join(OUTPUT_DIR, filename) });
   } catch (err) {
-    console.error(`    Error in ${route.name}: ${err.message}`);
+    console.error(`    Error in ${route.name} (${viewport.id}): ${err.message}`);
   } finally {
     await context.close().catch(() => {});
   }
@@ -141,8 +282,8 @@ async function captureRoute(browserState, route, theme) {
 async function generateScreenshots() {
   const browserState = { browser: null };
   const patientTabs = [
-    'history', 'vaccinations', 'prescriptions', 'appointments', 
-    'boarding', 'tasks', 'estimates', 'forms', 'invoices', 'labs', 'reminders'
+    'history', 'vaccinations', 'prescriptions', 'appointments',
+    'boarding', 'tasks', 'estimates', 'forms', 'invoices', 'labs', 'reminders',
   ];
 
   const routes = [
@@ -153,13 +294,13 @@ async function generateScreenshots() {
     { path: '/#/tasks', name: 'tasks' },
     { path: '/#/messages', name: 'messages' },
     { path: '/#/invoices', name: 'invoices' },
-    { path: '/#/appointments', name: 'appointments' }
+    { path: '/#/appointments', name: 'appointments' },
   ];
 
   for (const tab of patientTabs) {
     routes.push({ path: `/#/patients/${PATIENT_ID}/${tab}`, name: `patient_${tab}` });
-    routes.push({ 
-      path: `/#/patients/${PATIENT_ID}/${tab}`, 
+    routes.push({
+      path: `/#/patients/${PATIENT_ID}/${tab}`,
       name: `patient_${tab}_add`,
       action: async (page) => {
         const addBtn = page.locator('button', { hasText: /Add /i });
@@ -172,29 +313,29 @@ async function generateScreenshots() {
           }
         }
         await page.waitForSelector('mat-dialog-container', { state: 'visible' });
-      }
+      },
     });
-    routes.push({ 
-      path: `/#/patients/${PATIENT_ID}/${tab}`, 
+    routes.push({
+      path: `/#/patients/${PATIENT_ID}/${tab}`,
       name: `patient_${tab}_print`,
       action: async (page) => {
         await page.click('button[matTooltip="Print"]');
         await page.waitForSelector('mat-dialog-container', { state: 'visible' });
-      }
+      },
     });
   }
 
   const clientTabsWithAdd = [
-    'patients', 'financial', 'appointments', 'boarding', 
-    'tasks', 'reminders', 'forms', 'messaging'
+    'patients', 'financial', 'appointments', 'boarding',
+    'tasks', 'reminders', 'forms', 'messaging',
   ];
 
   routes.push({ path: `/#/clients/${CLIENT_ID}/info`, name: 'client_info' });
 
   for (const tab of clientTabsWithAdd) {
     routes.push({ path: `/#/clients/${CLIENT_ID}/${tab}`, name: `client_${tab}` });
-    routes.push({ 
-      path: `/#/clients/${CLIENT_ID}/${tab}`, 
+    routes.push({
+      path: `/#/clients/${CLIENT_ID}/${tab}`,
       name: `client_${tab}_add`,
       action: async (page) => {
         const addBtn = page.locator('mat-tab-nav-panel button', { hasText: /Add /i });
@@ -207,20 +348,24 @@ async function generateScreenshots() {
           }
         }
         await page.waitForSelector('mat-dialog-container', { state: 'visible' });
-      }
+      },
     });
   }
 
-  routes.push(
-    { path: '/#/settings/branding', name: 'user_settings' }
-  );
+  routes.push({ path: '/#/settings/branding', name: 'user_settings' });
 
   console.log('Starting screenshot generation (STRICT SYNC MODE)...\n');
 
   for (const theme of ['light', 'dark']) {
     console.log(`\nCapturing in ${theme} mode...`);
-    for (const route of routes) {
-      await captureRoute(browserState, route, theme);
+    for (const viewport of activeViewports) {
+      const routesForViewport = viewport.id === 'desktop'
+        ? routes
+        : routes.filter(r => RESPONSIVE_ROUTE_NAMES.has(r.name));
+
+      for (const route of routesForViewport) {
+        await captureRoute(browserState, route, theme, viewport);
+      }
     }
   }
 

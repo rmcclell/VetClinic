@@ -11,6 +11,30 @@ _Note: This project is currently a work in progress. It will take time to reach 
 
 This is a web-based application to manage a mobile veterinary clinic, built with Angular, NestJS, and Prisma.
 
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    subgraph Browser["Browser / REST Client"]
+        UI["Angular Web App\n(Port 4200 dev / :3000 app)"]
+        Swagger["Swagger UI\n(/api-docs)"]
+    end
+
+    subgraph Docker["Docker Compose / Nx Monorepo"]
+        API["NestJS Backend API\n(api — Port 3000)"]
+        Types["Shared Types & DTOs\n(shared-types)"]
+        Prisma["Prisma ORM\n(prisma)"]
+        DB[("PostgreSQL\n(Port 5432)")]
+    end
+
+    UI -->|HTTP + JWT / Cookie| API
+    Swagger -->|Bearer JWT| API
+    UI -.->|Imports| Types
+    API -.->|Imports| Types
+    API --> Prisma
+    Prisma --> DB
+```
+
 ## Prerequisites
 
 ### Docker (Recommended)
@@ -26,6 +50,23 @@ That's it! Docker handles everything else — Node.js, PostgreSQL, dependencies,
 - **NX**: This project uses [Nx](https://nx.dev) for monorepo management
 
 ## Getting Started
+
+```mermaid
+flowchart TD
+    Start(["Start Setup"]) --> Mode{"Docker Compose\nor Local?"}
+
+    Mode -->|Docker| FirstRun{"First run or\nSEED_DB=true?"}
+    FirstRun -->|Yes| SeedUp["SEED_DB=true docker compose up -d --build\n(Migrations + Seed Data)"]
+    FirstRun -->|No| NormalUp["docker compose up -d\n(Preserves Volume Data)"]
+    SeedUp --> Verify["docker compose ps & logs -f app\nApp :3000 | Swagger :3000/api-docs | DB :5432"]
+    NormalUp --> Verify
+
+    Mode -->|Local| Env["npm install\ncp .env.example .env"]
+    Env --> DBSetup["npm run db:generate\nnpm run db:migrate\n(Optional) npm run db:seed"]
+    DBSetup --> RunMode{"Simultaneous or\nIndividual?"}
+    RunMode -->|Simultaneous| Both["npm start"]
+    RunMode -->|Individual| Split["npm run start:api (:3000)\nnpm run start:web (:4200)"]
+```
 
 ### Option 1: Docker (Recommended) 🐳
 
@@ -135,6 +176,49 @@ npm run start:api
 npm run start:web
 ```
 
+## Domain Model
+
+```mermaid
+erDiagram
+    USER {
+        string id
+        string email
+        string role "OFFICE_ADMIN | DOCTOR | TECH | CLIENT"
+    }
+
+    CLIENT {
+        string id
+        string name
+        string contactInfo
+    }
+
+    PATIENT {
+        string id
+        string clientId
+        string name
+        string species
+    }
+
+    APPOINTMENT {
+        string id
+        string clientId
+        string patientId
+        datetime scheduledAt
+    }
+
+    PATIENT_RECORD {
+        string id
+        string patientId
+        string category "History | Vaccinations | Rx | Boarding | Labs | Invoices | Estimates | Forms | Reminders | Tasks"
+    }
+
+    CLIENT ||--o{ PATIENT : "owns"
+    CLIENT ||--o{ APPOINTMENT : "books"
+    PATIENT ||--o{ APPOINTMENT : "attends"
+    PATIENT ||--o{ PATIENT_RECORD : "has tabs"
+    USER ||--o{ APPOINTMENT : "manages"
+```
+
 ## Screenshots
 
 Desktop captures use `1280x800` (`_desktop_1280x800_light.png` / `_desktop_1280x800_dark.png`).
@@ -156,11 +240,11 @@ Desktop captures use `1280x800` (`_desktop_1280x800_light.png` / `_desktop_1280x
 The patient details view features a route-based tab navigation system for comprehensive records.
 
 | Tab                 | Light Mode                                                                  | Dark Mode                                                                 |
-| ------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------|
+| ------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | **Medical History** | ![Light](docs/screenshots/patient_history_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/patient_history_desktop_1280x800_dark.png)       |
 | **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_vaccinations_desktop_1280x800_dark.png)  |
 | **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_desktop_1280x800_light.png) | ![Dark](docs/screenshots/patient_prescriptions_desktop_1280x800_dark.png) |
-| **Appointments**    | ![Light](docs/screenshots/patient_appointments_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_appointments_desktop_1280x800_dark.png)  |
+| **Appointments**    | ![Light](docs/screenshots/patient_appointments_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_appointments_desktop_1280x800_dark.png) |
 | **Boarding**        | ![Light](docs/screenshots/patient_boarding_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_boarding_desktop_1280x800_dark.png)      |
 | **Tasks**           | ![Light](docs/screenshots/patient_tasks_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_tasks_desktop_1280x800_dark.png)         |
 | **Estimates**       | ![Light](docs/screenshots/patient_estimates_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_estimates_desktop_1280x800_dark.png)     |
@@ -248,114 +332,4 @@ Standardized phone and tablet captures (`<route>_<orientation>_<width>x<height>_
 | **Dashboard**     | ![Phone Portrait](docs/screenshots/dashboard_phone_portrait_390x844_light.png)    | ![Phone Landscape](docs/screenshots/dashboard_phone_landscape_844x390_light.png)    | ![Tablet Portrait](docs/screenshots/dashboard_tablet_portrait_768x1024_light.png)    | ![Tablet Landscape](docs/screenshots/dashboard_tablet_landscape_1024x768_light.png)    |
 | **Patients**      | ![Phone Portrait](docs/screenshots/patients_phone_portrait_390x844_light.png)     | ![Phone Landscape](docs/screenshots/patients_phone_landscape_844x390_light.png)     | ![Tablet Portrait](docs/screenshots/patients_tablet_portrait_768x1024_light.png)     | ![Tablet Landscape](docs/screenshots/patients_tablet_landscape_1024x768_light.png)     |
 | **Clients**       | ![Phone Portrait](docs/screenshots/clients_phone_portrait_390x844_light.png)      | ![Phone Landscape](docs/screenshots/clients_phone_landscape_844x390_light.png)      | ![Tablet Portrait](docs/screenshots/clients_tablet_portrait_768x1024_light.png)      | ![Tablet Landscape](docs/screenshots/clients_tablet_landscape_1024x768_light.png)      |
-| **Appointments**  | ![Phone Portrait](docs/screenshots/appointments_phone_portrait_390x844_light.png) | ![Phone Landscape](docs/screenshots/appointments_phone_landscape_844x390_light.png) | ![Tablet Portrait](docs/screenshots/appointments_tablet_portrait_768x1024_light.png) | ![Tablet Landscape](docs/screenshots/appointments_tablet_landscape_1024x768_light.png) |
-
-## Authentication & Role-Based Access Control
-
-The application uses **JWT-based authentication** with role-based access control (RBAC). All API endpoints are secured and require a valid JWT token. The Angular frontend handles login, token storage, and automatic token injection via an HTTP interceptor.
-
-### Login Page
-
-| Login Screen                                        | Quick-Fill Role Selection                               |
-| --------------------------------------------------- | ------------------------------------------------------- |
-| ![Login Page](docs/screenshots/auth_login_page.png) | ![Login Filled](docs/screenshots/auth_login_filled.png) |
-
-### Authenticated Dashboard
-
-| Full App Layout (Admin view with Settings)          | Toolbar with User Info                                            |
-| --------------------------------------------------- | ----------------------------------------------------------------- |
-| ![App Layout](docs/screenshots/auth_app_layout.png) | ![Dashboard Toolbar](docs/screenshots/auth_dashboard_toolbar.png) |
-
-### User Roles
-
-| Role           | Label          | Permissions                                             |
-| :------------- | :------------- | :------------------------------------------------------ |
-| `OFFICE_ADMIN` | Office Admin   | Full access: all data, clinic settings, user management |
-| `DOCTOR`       | Veterinarian   | Clinical data: patients, appointments, medical history  |
-| `TECH`         | Vet Technician | Patient data read/write; no settings access             |
-| `CLIENT`       | Client         | Client portal access (future feature)                   |
-
-### Development Test Accounts
-
-All accounts use password: **`Password123!`**
-
-| Role           | Email                           |
-| :------------- | :------------------------------ |
-| Office Admin   | `admin@springfieldvet.com`      |
-| Veterinarian   | `dr.smith@springfieldvet.com`   |
-| Veterinarian   | `dr.johnson@springfieldvet.com` |
-| Vet Technician | `tech@springfieldvet.com`       |
-| Client         | `sarah.johnson@email.com`       |
-
-> **Note:** The login page includes **Quick-Fill buttons** for each role to simplify local development and testing.
-
-### API Authentication (Swagger)
-
-The Swagger UI at `/api-docs` supports full JWT authentication:
-
-1. Call `POST /api/auth/login` with your email and password.
-2. Copy the `access_token` from the response.
-3. Click the **Authorize 🔓** button in Swagger and paste the token.
-4. All subsequent Swagger requests will include `Authorization: Bearer <token>`.
-
-```bash
-
-# Example login request
-curl -X POST http://localhost:3000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email": "admin@springfieldvet.com", "password": "Password123!"}'
-
-```
-
-
-## Tools & Documentation
-
-- **Swagger UI (API Docs)**: [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
-- **Prisma Studio (DB Manager)**: [http://localhost:5555](http://localhost:5555) (Run `npm run db:studio`)
-
-## Documentation Maintenance
-
-### Generating Screenshots
-
-The screenshots in this `README.md` and the `docs/screenshots` directory are automatically generated to ensure consistency across Light and Dark modes.
-
-To refresh all screenshots:
-
-1. Ensure the application is running (`npm start`).
-2. Run the generation script:
-
-```bash
-
-   # Desktop (1280x800)
-   node docs/maintenance/generate_screenshots.js
-
-   # Phone & tablet portrait/landscape audit
-   node docs/maintenance/generate_screenshots.js --responsive
-
-   # Desktop + phone & tablet audit
-   node docs/maintenance/generate_screenshots.js --all
-
-```
-
-This script uses Playwright to:
-
-- Navigate to all key application routes.
-- Capture screenshots in both **Light** and **Dark** modes.
-- Save the results directly to `docs/screenshots/`.
-
-## Project Structure
-
-- `vet-clinic`: Angular Frontend with Material Design.
-- `api`: NestJS Backend.
-- `shared-types`: Shared TypeScript interfaces and DTOs.
-- `prisma`: Database schema and migrations.
-- `docker`: Docker entrypoint and related scripts.
-
-## Technical Details
-
-- **Frontend**: Angular + Angular Material. Responsive design for mobile, tablet, and desktop.
-- **Backend**: NestJS for a structured, scalable API.
-- **Database**: Prisma ORM with PostgreSQL.
-- **Authentication**: Passport.js + JWT (RS256). Dual token extraction supports both HttpOnly cookies (browser) and `Authorization: Bearer` headers (Swagger / REST clients). Passwords hashed with bcrypt (12 rounds).
-- **Authorization**: Custom `RolesGuard` with `@Roles()` decorator enforces role-based access on all API controllers. Angular `authGuard` and `roleGuard` protect frontend routes.
-- **Deployment**: Fully containerized with Docker Compose (PostgreSQL + App in a single `docker compose up`).
+| **Appointments**  | !

@@ -299,11 +299,14 @@ The Swagger UI at `/api-docs` supports full JWT authentication:
 4. All subsequent Swagger requests will include `Authorization: Bearer <token>`.
 
 ````bash
+
 # Example login request
 curl -X POST http://localhost:3000/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "admin@springfieldvet.com", "password": "Password123!"}'
-```[cite: 1]
+
+```
+
 
 ## Tools & Documentation
 
@@ -320,7 +323,9 @@ To refresh all screenshots:
 
 1. Ensure the application is running (`npm start`).
 2. Run the generation script:
-   ```bash
+
+```bash
+
    # Desktop (1280x800)
    node docs/maintenance/generate_screenshots.js
 

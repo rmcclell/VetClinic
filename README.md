@@ -174,7 +174,7 @@ The patient details view features a route-based tab navigation system for compre
 Standardized modals for adding records across all patient sub-sections.
 
 | Section             | Light Mode                                                                      | Dark Mode                                                                     |
-| ------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------- |
+| ------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | **Medical History** | ![Light](docs/screenshots/patient_history_add_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/patient_history_add_desktop_1280x800_dark.png)       |
 | **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_add_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_vaccinations_add_desktop_1280x800_dark.png)  |
 | **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_add_desktop_1280x800_light.png) | ![Dark](docs/screenshots/patient_prescriptions_add_desktop_1280x800_dark.png) |
@@ -185,14 +185,14 @@ Standardized modals for adding records across all patient sub-sections.
 | **Forms**           | ![Light](docs/screenshots/patient_forms_add_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_forms_add_desktop_1280x800_dark.png)         |
 | **Invoices**        | ![Light](docs/screenshots/patient_invoices_add_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_invoices_add_desktop_1280x800_dark.png)      |
 | **Labs**            | ![Light](docs/screenshots/patient_labs_add_desktop_1280x800_light.png)          | ![Dark](docs/screenshots/patient_labs_add_desktop_1280x800_dark.png)          |
-| **Reminders**       | ![Light](docs/screenshots/patient_reminders_add_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_add_desktop_1280x800_dark.png)     | [cite: 1] |
+| **Reminders**       | ![Light](docs/screenshots/patient_reminders_add_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_add_desktop_1280x800_dark.png)     |
 
 ### Patient Management Dialogs (Print / Report)
 
 Standardized modals for generating reports and printing.
 
 | Section             | Light Mode                                                                        | Dark Mode                                                                       |
-| ------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------- |
+| ------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | **Medical History** | ![Light](docs/screenshots/patient_history_print_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/patient_history_print_desktop_1280x800_dark.png)       |
 | **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_print_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_vaccinations_print_desktop_1280x800_dark.png)  |
 | **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_print_desktop_1280x800_light.png) | ![Dark](docs/screenshots/patient_prescriptions_print_desktop_1280x800_dark.png) |
@@ -203,14 +203,14 @@ Standardized modals for generating reports and printing.
 | **Forms**           | ![Light](docs/screenshots/patient_forms_print_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_forms_print_desktop_1280x800_dark.png)         |
 | **Invoices**        | ![Light](docs/screenshots/patient_invoices_print_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_invoices_print_desktop_1280x800_dark.png)      |
 | **Labs**            | ![Light](docs/screenshots/patient_labs_print_desktop_1280x800_light.png)          | ![Dark](docs/screenshots/patient_labs_print_desktop_1280x800_dark.png)          |
-| **Reminders**       | ![Light](docs/screenshots/patient_reminders_print_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_print_desktop_1280x800_dark.png)     | [cite: 1] |
+| **Reminders**       | ![Light](docs/screenshots/patient_reminders_print_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_print_desktop_1280x800_dark.png)     |
 
 ### Client Details
 
 The client details view provides a comprehensive overview of client records with tabbed navigation.
 
 | Tab              | Light Mode                                                                | Dark Mode                                                               |
-| ---------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------- |
+| ---------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | **Client Info**  | ![Light](docs/screenshots/client_info_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/client_info_desktop_1280x800_dark.png)         |
 | **Patients**     | ![Light](docs/screenshots/client_patients_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/client_patients_desktop_1280x800_dark.png)     |
 | **Financial**    | ![Light](docs/screenshots/client_financial_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_financial_desktop_1280x800_dark.png)    |
@@ -219,7 +219,7 @@ The client details view provides a comprehensive overview of client records with
 | **Tasks**        | ![Light](docs/screenshots/client_tasks_desktop_1280x800_light.png)        | ![Dark](docs/screenshots/client_tasks_desktop_1280x800_dark.png)        |
 | **Reminders**    | ![Light](docs/screenshots/client_reminders_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_reminders_desktop_1280x800_dark.png)    |
 | **Forms**        | ![Light](docs/screenshots/client_forms_desktop_1280x800_light.png)        | ![Dark](docs/screenshots/client_forms_desktop_1280x800_dark.png)        |
-| **Messaging**    | ![Light](docs/screenshots/client_messaging_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_messaging_desktop_1280x800_dark.png)    | [cite: 1] |
+| **Messaging**    | ![Light](docs/screenshots/client_messaging_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_messaging_desktop_1280x800_dark.png)    |
 
 ### Client Management Dialogs (Add Record)
 

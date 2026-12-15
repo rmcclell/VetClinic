@@ -298,7 +298,7 @@ The Swagger UI at `/api-docs` supports full JWT authentication:
 3. Click the **Authorize 🔓** button in Swagger and paste the token.
 4. All subsequent Swagger requests will include `Authorization: Bearer <token>`.
 
-````bash
+```bash
 
 # Example login request
 curl -X POST http://localhost:3000/api/auth/login \
@@ -335,7 +335,7 @@ To refresh all screenshots:
    # Desktop + phone & tablet audit
    node docs/maintenance/generate_screenshots.js --all
 
-````
+```
 
 This script uses Playwright to:
 

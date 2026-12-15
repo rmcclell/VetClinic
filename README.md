@@ -140,7 +140,7 @@ npm run start:web
 Desktop captures use `1280x800` (`_desktop_1280x800_light.png` / `_desktop_1280x800_dark.png`).
 
 | View                  | Light Mode                                                          | Dark Mode                                                         |
-| --------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- | --------- |
+| --------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | **Dashboard**         | ![Light](docs/screenshots/dashboard_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/dashboard_desktop_1280x800_dark.png)     |
 | **Patient Directory** | ![Light](docs/screenshots/patients_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patients_desktop_1280x800_dark.png)      |
 | **Clinic Settings**   | ![Light](docs/screenshots/settings_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/settings_desktop_1280x800_dark.png)      |
@@ -149,7 +149,7 @@ Desktop captures use `1280x800` (`_desktop_1280x800_light.png` / `_desktop_1280x
 | **Invoices**          | ![Light](docs/screenshots/invoices_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/invoices_desktop_1280x800_dark.png)      |
 | **Appointments**      | ![Light](docs/screenshots/appointments_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/appointments_desktop_1280x800_dark.png)  |
 | **Clients**           | ![Light](docs/screenshots/clients_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/clients_desktop_1280x800_dark.png)       |
-| **User Settings**     | ![Light](docs/screenshots/user_settings_desktop_1280x800_light.png) | ![Dark](docs/screenshots/user_settings_desktop_1280x800_dark.png) | [cite: 1] |
+| **User Settings**     | ![Light](docs/screenshots/user_settings_desktop_1280x800_light.png) | ![Dark](docs/screenshots/user_settings_desktop_1280x800_dark.png) |
 
 ### Patient Details
 

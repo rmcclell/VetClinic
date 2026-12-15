@@ -224,7 +224,7 @@ The client details view provides a comprehensive overview of client records with
 ### Client Management Dialogs (Add Record)
 
 | Section          | Light Mode                                                                    | Dark Mode                                                                   |
-| ---------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
+| ---------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | **Patients**     | ![Light](docs/screenshots/client_patients_add_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/client_patients_add_desktop_1280x800_dark.png)     |
 | **Financial**    | ![Light](docs/screenshots/client_financial_add_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_financial_add_desktop_1280x800_dark.png)    |
 | **Appointments** | ![Light](docs/screenshots/client_appointments_add_desktop_1280x800_light.png) | ![Dark](docs/screenshots/client_appointments_add_desktop_1280x800_dark.png) |
@@ -232,7 +232,7 @@ The client details view provides a comprehensive overview of client records with
 | **Tasks**        | ![Light](docs/screenshots/client_tasks_add_desktop_1280x800_light.png)        | ![Dark](docs/screenshots/client_tasks_add_desktop_1280x800_dark.png)        |
 | **Reminders**    | ![Light](docs/screenshots/client_reminders_add_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_reminders_add_desktop_1280x800_dark.png)    |
 | **Forms**        | ![Light](docs/screenshots/client_forms_add_desktop_1280x800_light.png)        | ![Dark](docs/screenshots/client_forms_add_desktop_1280x800_dark.png)        |
-| **Messaging**    | ![Light](docs/screenshots/client_messaging_add_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_messaging_add_desktop_1280x800_dark.png)    | [cite: 1] |
+| **Messaging**    | ![Light](docs/screenshots/client_messaging_add_desktop_1280x800_light.png)    | ![Dark](docs/screenshots/client_messaging_add_desktop_1280x800_dark.png)    |
 
 ### Responsive Audit (Phone & Tablet)
 

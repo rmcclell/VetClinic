@@ -156,7 +156,7 @@ Desktop captures use `1280x800` (`_desktop_1280x800_light.png` / `_desktop_1280x
 The patient details view features a route-based tab navigation system for comprehensive records.
 
 | Tab                 | Light Mode                                                                  | Dark Mode                                                                 |
-| ------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------- |
+| ------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------|
 | **Medical History** | ![Light](docs/screenshots/patient_history_desktop_1280x800_light.png)       | ![Dark](docs/screenshots/patient_history_desktop_1280x800_dark.png)       |
 | **Vaccinations**    | ![Light](docs/screenshots/patient_vaccinations_desktop_1280x800_light.png)  | ![Dark](docs/screenshots/patient_vaccinations_desktop_1280x800_dark.png)  |
 | **Prescriptions**   | ![Light](docs/screenshots/patient_prescriptions_desktop_1280x800_light.png) | ![Dark](docs/screenshots/patient_prescriptions_desktop_1280x800_dark.png) |
@@ -167,7 +167,7 @@ The patient details view features a route-based tab navigation system for compre
 | **Forms**           | ![Light](docs/screenshots/patient_forms_desktop_1280x800_light.png)         | ![Dark](docs/screenshots/patient_forms_desktop_1280x800_dark.png)         |
 | **Invoices**        | ![Light](docs/screenshots/patient_invoices_desktop_1280x800_light.png)      | ![Dark](docs/screenshots/patient_invoices_desktop_1280x800_dark.png)      |
 | **Labs**            | ![Light](docs/screenshots/patient_labs_desktop_1280x800_light.png)          | ![Dark](docs/screenshots/patient_labs_desktop_1280x800_dark.png)          |
-| **Reminders**       | ![Light](docs/screenshots/patient_reminders_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_desktop_1280x800_dark.png)     | [cite: 1] |
+| **Reminders**       | ![Light](docs/screenshots/patient_reminders_desktop_1280x800_light.png)     | ![Dark](docs/screenshots/patient_reminders_desktop_1280x800_dark.png)     |
 
 ### Patient Management Dialogs (Add Record)
 

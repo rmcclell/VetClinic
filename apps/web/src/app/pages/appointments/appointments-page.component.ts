@@ -49,8 +49,8 @@ interface CalendarDay {
     MatToolbarModule,
   ],
   template: `
-  <mat-toolbar class="bg-surface-variant border-b border-outline h-18! px-6">
-      <div class="flex gap-3 w-full md:w-auto grow items-center">
+  <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 py-2 px-3 sm:px-6 flex-wrap gap-y-2">
+      <div class="flex gap-3 min-w-0 grow items-center">
         <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
           <mat-icon class="text-on-surface" aria-hidden="true">calendar_today</mat-icon>
         </div>
@@ -59,8 +59,8 @@ interface CalendarDay {
           <p class="text-on-surface-variant text-sm opacity-80">Manage client appointments</p>
         </div>
       </div>
-      <div class="flex gap-3 w-full md:w-auto items-center">
-        <button mat-icon-button class="md:hidden" (click)="sidebarVisible = !sidebarVisible"
+      <div class="flex gap-1 sm:gap-3 shrink-0 items-center ml-auto">
+        <button mat-icon-button class="lg:hidden" (click)="sidebarVisible = !sidebarVisible"
           [attr.aria-expanded]="sidebarVisible"
           aria-controls="appointment-sidebar"
           aria-label="Toggle calendar filters and mini calendar">
@@ -71,20 +71,20 @@ interface CalendarDay {
           <span class="hidden sm:inline">Book Appointment</span>
           <span class="sm:hidden">Book</span>
         </button>
-        <button mat-icon-button class="ml-2" (click)="openSettings()" aria-label="Appointment Settings">
+        <button mat-icon-button (click)="openSettings()" aria-label="Appointment Settings">
           <mat-icon aria-hidden="true">settings</mat-icon>
         </button>
       </div>
     </mat-toolbar>
     <div class="flex h-full min-h-0 gap-6 mt-6">
       @if (sidebarVisible) {
-        <div class="fixed inset-0 bg-black/40 z-30 md:hidden" (click)="sidebarVisible = false" aria-hidden="true"></div>
+        <div class="fixed inset-0 bg-black/40 z-30 lg:hidden" (click)="sidebarVisible = false" aria-hidden="true"></div>
       }
       <!-- Left Sidebar (Mini Calendar & Filters) -->
-      <aside class="w-72 shrink-0 flex-col gap-6 min-h-0 hidden md:flex
-                    fixed md:static top-0 left-0 h-full z-40 md:z-auto
-                    bg-surface md:bg-transparent p-4 md:p-0
-                    overflow-y-auto md:overflow-visible shadow-xl md:shadow-none"
+      <aside class="w-72 max-w-[85vw] shrink-0 flex-col gap-6 min-h-0 hidden lg:flex
+                    fixed lg:static top-0 left-0 h-dvh lg:h-auto z-40 lg:z-auto
+                    bg-surface lg:bg-transparent p-4 lg:p-0
+                    overflow-y-auto lg:overflow-visible shadow-xl lg:shadow-none"
              id="appointment-sidebar"
              [style.display]="sidebarVisible ? 'flex' : null"
              aria-label="Calendar sidebar">

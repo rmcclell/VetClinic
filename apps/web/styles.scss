@@ -1,0 +1,14 @@
+
+/* Material tab bars scroll with pagination arrows; keep arrows from covering labels */
+.mat-mdc-tab-header-pagination {
+  z-index: 1;
+  background: var(--color-surface);
+}
+
+/* Cards and panels never force the page wider than the viewport */
+.mat-mdc-card,
+mat-card-content,
+mat-sidenav-content {
+  min-width: 0;
+  max-width: 100%;
+}

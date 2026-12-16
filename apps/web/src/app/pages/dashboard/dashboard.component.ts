@@ -26,7 +26,7 @@ import { Patient } from '@vet-clinic/shared-types';
 ],
   template: `
     <mat-toolbar>
-      <div class="flex justify-between w-full items-center">
+      <div class="flex flex-wrap justify-between w-full items-center gap-2">
         <div class="flex gap-4 items-center">
           <div class="bg-surface-variant p-2 rounded-lg" aria-hidden="true">
             <mat-icon class="text-on-surface">dashboard</mat-icon>
@@ -47,7 +47,7 @@ import { Patient } from '@vet-clinic/shared-types';
       </div>
     </mat-toolbar>
     <div
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-(--spacing-card-gap)"
+      class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-(--spacing-card-gap)"
     >
       <!-- Stats Cards -->
       <mat-card appearance="outlined" role="article" aria-label="Total Patients: 1,234, up 12%">

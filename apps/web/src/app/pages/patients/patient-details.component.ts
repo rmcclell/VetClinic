@@ -257,7 +257,7 @@ import { PATIENT_TAB_LINKS } from './patient-tabs.types';
           [attr.aria-expanded]="isSidebarOpen"
           aria-controls="patient-sidebar"
           class="fixed z-20 top-1/2 -translate-y-1/2 flex items-center justify-center bg-(--color-surface) border border-r-0 border-(--color-outline) rounded-l-lg shadow-md cursor-pointer hover:bg-(--color-surface-variant) transition-[right] duration-300"
-          [style.right]="isSidebarOpen ? '320px' : '0px'"
+          [style.right]="isSidebarOpen ? 'min(320px, 90vw)' : '0px'"
           style="width:28px; height:56px; transition: right 0.3s cubic-bezier(0.4,0,0.2,1);"
         >
           <mat-icon
@@ -274,8 +274,8 @@ import { PATIENT_TAB_LINKS } from './patient-tabs.types';
         <!-- Sidebar panel: use right property to slide off-screen cleanly -->
         <div
           class="fixed top-16 bottom-0 z-10 flex items-stretch"
-          [style.right]="isSidebarOpen ? '0px' : '-320px'"
-          style="width:320px; transition: right 0.3s cubic-bezier(0.4,0,0.2,1);"
+          [style.right]="isSidebarOpen ? '0px' : 'max(-320px, -90vw)'"
+          style="width:min(320px, 90vw); transition: right 0.3s cubic-bezier(0.4,0,0.2,1);"
         >
           <!-- Sidebar panel -->
           <aside

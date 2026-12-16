@@ -17,7 +17,7 @@ import { AuthService } from '../services/auth.service';
 import { inject, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { UserSettingsDialogComponent } from './user-settings-dialog.component';
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { map, shareReplay, take } from 'rxjs/operators';
 import { MatSidenav } from '@angular/material/sidenav';
 
@@ -41,7 +41,7 @@ import { MatSidenav } from '@angular/material/sidenav';
   ],
   template: `
     <mat-sidenav-container
-      class="h-screen min-h-dvh"
+      class="h-dvh"
       (backdropClick)="closeSidenavOnMobile()"
     >
       <!-- Sidebar -->
@@ -228,7 +228,7 @@ import { MatSidenav } from '@angular/material/sidenav';
           </div>
 
           <!-- Sticky Bottom Vendor Area -->
-          <div class="p-4 bg-gray-50/50 dark:bg-slate-800/50 border-t shrink-0">
+          <div class="vendor-area p-4 bg-gray-50/50 dark:bg-slate-800/50 border-t shrink-0">
             <div class="flex flex-col items-center">
               <img
                 src="vendor.svg"
@@ -241,10 +241,10 @@ import { MatSidenav } from '@angular/material/sidenav';
       </mat-sidenav>
 
       <!-- Main Content Area -->
-      <mat-sidenav-content class="flex flex-col h-screen min-h-dvh">
+      <mat-sidenav-content class="flex flex-col h-dvh">
         <!-- Toolbar -->
         <mat-toolbar
-          class="mat-elevation-z1 px-2 sm:px-4 bg-white dark:bg-slate-900 border-b sticky top-0 z-20"
+          class="app-toolbar mat-elevation-z1 px-2 sm:px-4 bg-white dark:bg-slate-900 border-b sticky top-0 z-20"
         >
           <div class="flex justify-between w-full items-center gap-2 min-w-0">
             <div class="flex items-center gap-2 min-w-0">
@@ -266,7 +266,7 @@ import { MatSidenav } from '@angular/material/sidenav';
             <div class="flex items-center gap-1 sm:gap-2 shrink-0">
               <button
                 mat-icon-button
-                class="sm:mr-1"
+                class="hidden min-[400px]:inline-flex sm:mr-1"
                 aria-label="View 3 notifications"
               >
                 <mat-icon matBadge="3" matBadgeColor="warn" aria-hidden="true"
@@ -363,6 +363,15 @@ import { MatSidenav } from '@angular/material/sidenav';
         color: #4f46e5; /* Primary color */
         border-radius: 0 !important;
       }
+      @media (max-height: 500px) {
+        .vendor-area {
+          display: none;
+        }
+        .app-toolbar {
+          height: 48px;
+          min-height: 48px;
+        }
+      }
       mat-nav-list a {
         border-radius: 0 !important;
       }
@@ -397,7 +406,7 @@ export class MainLayoutComponent {
     return `${user.firstName[0] ?? ''}${user.lastName[0] ?? ''}`.toUpperCase();
   }
 
-  isHandset$ = this.breakpointObserver.observe(Breakpoints.Handset).pipe(
+  isHandset$ = this.breakpointObserver.observe('(max-width: 1023.98px)').pipe(
     map((result) => result.matches),
     shareReplay(),
   );

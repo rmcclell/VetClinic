@@ -322,3 +322,124 @@ canvas {
     min-width: 0;
   }
 }
+
+/* -- Responsive hardening ------------------------------------------------ */
+/* Breakpoints: sm 640, md 768, lg 1024, xl 1280 */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Tab bars: single scrollable row instead of wrapping/clipping */
+.mat-mdc-tab-nav-bar .mat-mdc-tab-link-container,
+.mat-mdc-tab-header {
+  max-width: 100%;
+}
+
+.mat-mdc-tab-link {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Toolbars wrap instead of overflowing */
+.tab-toolbar.mat-toolbar {
+  height: auto;
+  min-height: 56px;
+  flex-wrap: wrap;
+  padding-block: 8px;
+}
+
+.tab-summary-bar {
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+/* Status pills never break mid-word */
+.mat-mdc-chip,
+.mdc-evolution-chip__text-label {
+  white-space: nowrap;
+}
+
+/* Dialogs: bounded height, scrolling body, visible footer */
+.cdk-overlay-pane.mat-mdc-dialog-panel {
+  max-width: 95vw !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  max-height: 90dvh;
+}
+
+.mat-mdc-dialog-content {
+  max-height: none !important;
+  overflow-y: auto;
+}
+
+@media (max-width: 639.98px) {
+  .cdk-overlay-pane.mat-mdc-dialog-panel {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .mat-mdc-dialog-content .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .mat-mdc-dialog-actions {
+    flex-wrap: wrap-reverse;
+    gap: 8px;
+
+    > button {
+      flex: 1 1 100%;
+      min-height: 44px;
+    }
+  }
+
+  .tab-toolbar.mat-toolbar .mat-mdc-form-field {
+    flex: 1 1 100%;
+  }
+
+  button.mat-mdc-icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Phone landscape and other short viewports: compact chrome */
+@media (max-height: 500px) {
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    max-height: 100dvh;
+  }
+
+  .mat-mdc-dialog-title {
+    padding-block: 8px;
+    min-height: 0;
+  }
+
+  .mat-mdc-dialog-actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--color-surface);
+    padding-block: 8px;
+  }
+
+  .tab-toolbar.mat-toolbar {
+    min-height: 48px;
+  }
+}
+
+/* Tablets: tables scroll inside their own container */
+@media (max-width: 1023.98px) {
+  table[mat-table] {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+}

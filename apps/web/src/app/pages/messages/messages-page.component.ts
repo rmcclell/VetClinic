@@ -53,7 +53,7 @@ interface Message {
     RouterLink,
   ],
   template: `
-    <mat-toolbar class="bg-surface-variant border-b border-outline h-18! px-6">
+    <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 p-0! flex-wrap gap-y-2">
       <div class="flex gap-3 w-full md:w-auto grow items-center">
         <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
           <mat-icon class="text-on-surface">mail</mat-icon>

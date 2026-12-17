@@ -49,7 +49,7 @@ interface CalendarDay {
     MatToolbarModule,
   ],
   template: `
-  <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 py-2 px-3 sm:px-6 flex-wrap gap-y-2">
+  <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 p-0! flex-wrap gap-y-2">
       <div class="flex gap-3 min-w-0 grow items-center">
         <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
           <mat-icon class="text-on-surface" aria-hidden="true">calendar_today</mat-icon>

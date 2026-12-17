@@ -38,7 +38,7 @@ import { ClientDialogComponent } from './client-dialog.component';
     MatTooltipModule
 ],
   template: `
-    <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 py-2 px-3 sm:px-6 flex-wrap gap-y-2 shrink-0">
+    <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 p-0! flex-wrap gap-y-2 shrink-0">
       <div class="flex gap-3 min-w-0 grow items-center">
         <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
           <mat-icon class="text-on-surface">people</mat-icon>

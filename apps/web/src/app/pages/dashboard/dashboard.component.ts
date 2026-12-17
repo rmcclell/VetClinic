@@ -25,15 +25,15 @@ import { Patient } from '@vet-clinic/shared-types';
     MatToolbarModule
 ],
   template: `
-    <mat-toolbar>
+    <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 p-0! flex-wrap gap-y-2">
       <div class="flex flex-wrap justify-between w-full items-center gap-2">
-        <div class="flex gap-4 items-center">
-          <div class="bg-surface-variant p-2 rounded-lg" aria-hidden="true">
+        <div class="flex gap-3 items-center">
+          <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
             <mat-icon class="text-on-surface">dashboard</mat-icon>
           </div>
           <div>
             <h1 class="text-2xl font-bold text-on-surface m-0">Dashboard</h1>
-            <p class="text-on-surface-variant text-sm">
+            <p class="text-on-surface-variant text-sm opacity-80">
               Organize your clinic data
             </p>
           </div>
@@ -47,7 +47,7 @@ import { Patient } from '@vet-clinic/shared-types';
       </div>
     </mat-toolbar>
     <div
-      class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-(--spacing-card-gap)"
+      class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-(--spacing-card-gap) mt-6"
     >
       <!-- Stats Cards -->
       <mat-card appearance="outlined" role="article" aria-label="Total Patients: 1,234, up 12%">
@@ -180,13 +180,6 @@ import { Patient } from '@vet-clinic/shared-types';
   `,
   styles: [
     `
-      .mat-toolbar {
-        padding: 0;
-        background: transparent;
-        height: auto;
-        min-height: auto;
-        margin-bottom: var(--spacing-card-gap);
-      }
       .icon-sm {
         font-size: 16px;
         height: 16px;

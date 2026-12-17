@@ -41,20 +41,20 @@ import { PatientDialogComponent } from './patient-dialog.component';
     MatChipsModule
 ],
   template: `
-    <div class="flex flex-col h-full gap-4">
+    <div class="flex flex-col h-full">
       <!-- Sticky Toolbar -->
       <mat-toolbar
-        class="bg-surface rounded-lg mat-elevation-z2 h-auto! min-h-16 py-2 px-3 sm:px-4 shrink-0 flex flex-wrap gap-4 justify-between"
+        class="bg-surface-variant border-b border-outline h-auto! min-h-18 p-0! flex-wrap gap-y-2 shrink-0 justify-between"
       >
         <div class="flex gap-3 items-center">
-          <div class="bg-surface-variant p-2 rounded-lg" aria-hidden="true">
+          <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
             <mat-icon class="text-on-surface" aria-hidden="true">pets</mat-icon>
           </div>
-          <div class="flex flex-col justify-center">
-            <h1 class="text-xl font-bold text-on-surface m-0 leading-tight">
+          <div>
+            <h1 class="text-2xl font-bold text-on-surface m-0">
               Patient Directory
             </h1>
-            <p class="text-on-surface-variant text-xs m-0">
+            <p class="text-on-surface-variant text-sm opacity-80">
               Manage and track all pet medical records
             </p>
           </div>
@@ -91,7 +91,7 @@ import { PatientDialogComponent } from './patient-dialog.component';
 
       <!-- Table Section -->
       <div
-        class="flex-1 min-h-0 mat-elevation-z2 rounded-lg overflow-hidden bg-surface flex flex-col"
+        class="flex-1 min-h-0 mat-elevation-z1 rounded-lg overflow-hidden border border-outline mt-6 bg-surface flex flex-col"
       >
         @if (dataSource.data.length > 0) {
           <div class="flex-1 overflow-auto custom-scrollbar">

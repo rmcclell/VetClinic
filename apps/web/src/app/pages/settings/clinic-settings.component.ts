@@ -5,6 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { SettingsFormService } from './settings-form.service';
 
 @Component({
@@ -15,18 +16,24 @@ import { SettingsFormService } from './settings-form.service';
     MatCardModule,
     MatButtonModule,
     MatIconModule,
-    MatTabsModule
+    MatTabsModule,
+    MatToolbarModule
 ],
   template: `
-    <div class="max-w-4xl mx-auto p-4 sm:p-6 h-full flex flex-col">
-      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
-        <div>
-          <h1 class="text-2xl font-bold text-on-surface m-0">
-            Clinic Settings
-          </h1>
-          <p class="text-on-surface-variant opacity-80 mt-1">
-            Manage clinic branding, contact information, and system preferences.
-          </p>
+    <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 p-0! flex-wrap gap-y-2">
+      <div class="flex flex-wrap justify-between w-full items-center gap-2">
+        <div class="flex gap-3 items-center">
+          <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
+            <mat-icon class="text-on-surface">settings</mat-icon>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-on-surface m-0">
+              Clinic Settings
+            </h1>
+            <p class="text-on-surface-variant text-sm opacity-80">
+              Manage clinic branding, contact information, and system preferences.
+            </p>
+          </div>
         </div>
         <button
           mat-raised-button
@@ -42,6 +49,8 @@ import { SettingsFormService } from './settings-form.service';
           <mat-icon class="mr-2" aria-hidden="true">save</mat-icon> Save Changes
         </button>
       </div>
+    </mat-toolbar>
+    <div class="max-w-4xl mx-auto mt-6 flex flex-col">
 
       <mat-card
         class="p-0 border border-outline bg-surface flex flex-col flex-1 shadow-sm rounded-3xl min-h-125"

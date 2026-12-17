@@ -90,7 +90,7 @@ const MOCK_AUTH_RESPONSE = {
   user: MOCK_USER,
 };
 
-const MOCK_CONFIG = { id: 1, name: 'Springfield Vet Clinic', logoUrl: null, units: 'imperial', taxRate: 8.5, currency: 'USD' };
+const MOCK_CONFIG = { id: 1, name: 'Paw & Healing Veterinary Clinic', logoUrl: 'logo.svg', units: 'imperial', taxRate: 8.5, currency: 'USD' };
 const MOCK_PATIENT = { id: 1, name: 'Luna', species: 'Cat', breed: 'Siamese', sex: 'Female', weight: 8.5, microchipNumber: '985112000123456', color: 'Seal Point', birthDate: '2020-05-15', clientId: 1, photoUrl: null, client: { id: 1, firstName: 'Sarah', lastName: 'Jenkins', phone: '555-0123' } };
 const MOCK_CLIENT = { id: 1, firstName: 'Sarah', lastName: 'Jenkins', email: 'sarah.j@example.com', phone: '555-0123', active: true, address: '123 Maple St, Springfield', patients: [MOCK_PATIENT] };
 const PET_NAMES = [['Luna','Cat','Siamese'],['Max','Dog','Labrador Retriever'],['Buddy','Dog','Golden Retriever'],['Whiskers','Cat','Maine Coon'],['Snowball','Rabbit','Holland Lop'],['Rocky','Dog','German Shepherd'],['Charlie','Dog','Beagle']];

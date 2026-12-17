@@ -144,7 +144,7 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
 
 export const MOCK_CONFIG: ClinicConfig = {
   id: 1,
-  name: 'VetClinic Demo',
+  name: 'Paw & Healing Veterinary Clinic',
   logoUrl: 'logo.svg',
   email: 'info@vetclinic.demo',
   phone: '555-0000',

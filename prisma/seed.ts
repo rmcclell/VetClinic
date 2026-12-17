@@ -23,10 +23,14 @@ async function main() {
     // -----------------------------------------------------------------------
     await prisma.clinicConfig.upsert({
       where: { id: 1 },
-      update: {},
+      update: {
+        name: 'Paw & Healing Veterinary Clinic',
+        logoUrl: 'logo.svg',
+      },
       create: {
         id: 1,
-        name: 'Springfield Mobile Vet Clinic',
+        name: 'Paw & Healing Veterinary Clinic',
+        logoUrl: 'logo.svg',
         email: 'info@springfieldvet.com',
         phone: '555-VET-0001',
         address: '100 Main Street, Springfield, IL 62701',

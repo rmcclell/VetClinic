@@ -164,6 +164,7 @@ async function captureRoute(browserState, route, theme, viewport) {
     isMobile: viewport.isMobile,
     hasTouch: viewport.hasTouch,
     deviceScaleFactor: viewport.deviceScaleFactor,
+    serviceWorkers: 'block',
   });
   const page = await context.newPage();
 
@@ -258,6 +259,14 @@ async function captureRoute(browserState, route, theme, viewport) {
     if (route.action) {
       await route.action(page);
       await page.waitForTimeout(1000);
+    }
+
+    // Web fonts (Inter/Roboto/Material Icons) change text widths; capture only after they load,
+    // otherwise fallback fonts wrap differently than real browsers/emulators.
+    await page.evaluate(() => document.fonts.ready);
+    const interLoaded = await page.evaluate(() => document.fonts.check('16px Inter'));
+    if (!interLoaded) {
+      console.warn('    [Fonts] Inter not loaded (offline?) - layout may differ from a real browser.');
     }
 
     await page.waitForTimeout(2000);

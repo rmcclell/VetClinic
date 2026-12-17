@@ -1,4 +1,5 @@
 import {
+  ChangeDetectorRef,
   Component,
   OnInit,
   inject,
@@ -43,7 +44,7 @@ import { PatientDialogComponent } from './patient-dialog.component';
     <div class="flex flex-col h-full gap-4">
       <!-- Sticky Toolbar -->
       <mat-toolbar
-        class="bg-surface rounded-lg mat-elevation-z2 h-auto py-2 px-4 shrink-0 flex flex-wrap gap-4 justify-between"
+        class="bg-surface rounded-lg mat-elevation-z2 h-auto! min-h-16 py-2 px-3 sm:px-4 shrink-0 flex flex-wrap gap-4 justify-between"
       >
         <div class="flex gap-3 items-center">
           <div class="bg-surface-variant p-2 rounded-lg" aria-hidden="true">
@@ -62,7 +63,7 @@ import { PatientDialogComponent } from './patient-dialog.component';
         <div class="flex gap-3 items-center grow md:grow-0">
           <mat-form-field
             appearance="outline"
-            class="w-full md:w-64"
+            class="flex-1 min-w-0 md:flex-none md:w-64"
             subscriptSizing="dynamic"
           >
             <mat-label>Filter patients</mat-label>
@@ -339,8 +340,11 @@ import { PatientDialogComponent } from './patient-dialog.component';
   `,
   styles: [
     `
-      .mat-toolbar {
-        padding: 0;
+      :host {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
       }
       table {
         width: 100%;
@@ -358,6 +362,7 @@ export class PatientsPageComponent implements OnInit, AfterViewInit {
   private PatientsService = inject(PatientsService);
   private dialog = inject(MatDialog);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
   public configService = inject(ConfigService);
 
   dataSource = new MatTableDataSource<Patient>([]);
@@ -399,6 +404,7 @@ export class PatientsPageComponent implements OnInit, AfterViewInit {
           `PatientsPageComponent: loaded ${patients.length} patients`,
         );
         this.dataSource.data = patients;
+        this.cdr.markForCheck();
         // Re-assign because they might have been inside an @if that just became true
         setTimeout(() => this.assignPaginatorAndSort());
       },

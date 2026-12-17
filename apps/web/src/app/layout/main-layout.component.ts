@@ -241,7 +241,7 @@ import { MatSidenav } from '@angular/material/sidenav';
       </mat-sidenav>
 
       <!-- Main Content Area -->
-      <mat-sidenav-content class="flex flex-col h-dvh">
+      <mat-sidenav-content class="flex! flex-col h-dvh">
         <!-- Toolbar -->
         <mat-toolbar
           class="app-toolbar mat-elevation-z1 px-2 sm:px-4 bg-white dark:bg-slate-900 border-b sticky top-0 z-20"

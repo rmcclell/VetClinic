@@ -301,13 +301,6 @@ canvas {
 }
 
 @media (max-width: 767.98px) {
-  table[mat-table] {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    min-width: 100%;
-  }
-
   .mat-mdc-table {
     min-width: 40rem;
   }
@@ -434,12 +427,9 @@ body {
   }
 }
 
-/* Tablets: tables scroll inside their own container */
-@media (max-width: 1023.98px) {
-  table[mat-table] {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    max-width: 100%;
-  }
+/* Tables keep table layout (needed for sticky headers) and scroll inside a wrapper with .table-scroll */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
 }

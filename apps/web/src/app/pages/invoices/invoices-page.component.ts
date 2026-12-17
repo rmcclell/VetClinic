@@ -43,7 +43,7 @@ interface Invoice {
   ],
   providers: [CurrencyPipe],
   template: `
-    <mat-toolbar class="bg-surface-variant border-b border-outline h-18! px-6">
+    <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 py-2 px-3 sm:px-6 flex-wrap gap-y-2">
       <div class="flex gap-3 w-full md:w-auto grow items-center">
         <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
           <mat-icon class="text-on-surface">receipt</mat-icon>
@@ -52,7 +52,7 @@ interface Invoice {
           <h1 class="text-2xl font-bold text-on-surface m-0">
             Invoices & Billing
           </h1>
-          <p class="text-on-surface-variant text-sm opacity-80 hidden sm:block">
+          <p class="text-on-surface-variant text-sm opacity-80">
             Manage client billing and track payment status
           </p>
         </div>
@@ -175,6 +175,7 @@ interface Invoice {
       class="mat-elevation-z1 rounded-lg overflow-hidden border border-outline mt-6 bg-surface"
     >
       <!-- Filters & Table -->
+      <div class="table-scroll">
       <table mat-table [dataSource]="invoices" class="w-full">
         <!-- ID/Number Column -->
         <ng-container matColumnDef="invoiceNumber">
@@ -304,13 +305,11 @@ interface Invoice {
           class="hover:bg-surface-variant transition-colors cursor-pointer border-b border-outline"
         ></tr>
       </table>
+      </div>
     </div>
   `,
   styles: [
     `
-      .mat-toolbar {
-        padding: 0;
-      }
       .dense-form-field {
         font-size: 14px;
       }

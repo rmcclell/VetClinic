@@ -45,7 +45,7 @@ interface Task {
     MatSortModule,
   ],
   template: `
-    <mat-toolbar class="bg-surface-variant border-b border-outline h-18! px-6">
+    <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 py-2 px-3 sm:px-6 flex-wrap gap-y-2">
       <div class="flex gap-3 w-full md:w-auto grow items-center">
         <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
           <mat-icon class="text-on-surface">assignment</mat-icon>
@@ -54,7 +54,7 @@ interface Task {
           <h1 class="text-2xl font-bold text-on-surface m-0">
             Tasks & Reminders
           </h1>
-          <p class="text-on-surface-variant text-sm opacity-80 hidden sm:block">
+          <p class="text-on-surface-variant text-sm opacity-80">
             Track clinic operations and patient follow-ups
           </p>
         </div>
@@ -234,6 +234,7 @@ interface Task {
     <div
       class="mat-elevation-z1 rounded-lg overflow-hidden border border-outline mt-6 bg-surface"
     >
+      <div class="table-scroll">
       <table
         mat-table
         [dataSource]="tasks"
@@ -390,6 +391,7 @@ interface Task {
           class="hover:bg-surface-variant transition-colors"
         ></tr>
       </table>
+      </div>
     </div>
   `,
   styles: [
@@ -397,9 +399,6 @@ interface Task {
       :host {
         display: block;
         height: 100%;
-      }
-      .mat-toolbar {
-        padding: 0;
       }
       table {
         background: transparent !important;

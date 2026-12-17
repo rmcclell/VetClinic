@@ -1,4 +1,5 @@
 import {
+  ChangeDetectorRef,
   Component,
   OnInit,
   inject,
@@ -37,8 +38,8 @@ import { ClientDialogComponent } from './client-dialog.component';
     MatTooltipModule
 ],
   template: `
-    <mat-toolbar class="bg-surface-variant border-b border-outline h-18! px-6">
-      <div class="flex gap-3 w-full md:w-auto grow items-center">
+    <mat-toolbar class="bg-surface-variant border-b border-outline h-auto! min-h-18 py-2 px-3 sm:px-6 flex-wrap gap-y-2 shrink-0">
+      <div class="flex gap-3 min-w-0 grow items-center">
         <div class="bg-surface-variant border border-outline p-2 rounded-lg" aria-hidden="true">
           <mat-icon class="text-on-surface">people</mat-icon>
         </div>
@@ -46,7 +47,7 @@ import { ClientDialogComponent } from './client-dialog.component';
           <h1 class="text-2xl font-bold text-on-surface m-0">
             Client Directory
           </h1>
-          <p class="text-on-surface-variant text-sm opacity-80 hidden sm:block">
+          <p class="text-on-surface-variant text-sm opacity-80">
             Manage client information
           </p>
         </div>
@@ -54,7 +55,7 @@ import { ClientDialogComponent } from './client-dialog.component';
       <div class="flex gap-3 w-full md:w-auto items-center">
         <mat-form-field
           appearance="outline"
-          class="flex-1 md:w-64"
+          class="flex-1 min-w-0 md:flex-none md:w-64"
           subscriptSizing="dynamic"
         >
           <mat-label>Filter clients</mat-label>
@@ -80,9 +81,10 @@ import { ClientDialogComponent } from './client-dialog.component';
       </div>
     </mat-toolbar>
     <div
-      class="mat-elevation-z1 rounded-lg overflow-hidden border border-outline mt-6"
+      class="mat-elevation-z1 rounded-lg overflow-hidden border border-outline mt-6 flex-1 min-h-0 flex flex-col"
     >
       @if (dataSource.data.length > 0) {
+        <div class="table-scroll flex-1 min-h-0 overflow-auto">
         <table mat-table [dataSource]="dataSource" matSort class="w-full">
           <ng-container matColumnDef="name">
             <th
@@ -199,7 +201,7 @@ import { ClientDialogComponent } from './client-dialog.component';
             </td>
           </ng-container>
 
-          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
           <tr
             mat-row
             *matRowDef="let row; columns: displayedColumns"
@@ -219,7 +221,9 @@ import { ClientDialogComponent } from './client-dialog.component';
             </td>
           </tr>
         </table>
+        </div>
         <mat-paginator
+          class="shrink-0 border-t border-outline"
           [pageSizeOptions]="[5, 10, 25, 100]"
           aria-label="Select page of clients"
         ></mat-paginator>
@@ -243,8 +247,11 @@ import { ClientDialogComponent } from './client-dialog.component';
   `,
   styles: [
     `
-      .mat-toolbar {
-        padding: 0;
+      :host {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
       }
       table {
         width: 100%;
@@ -262,6 +269,7 @@ export class ClientsPageComponent implements OnInit, AfterViewInit {
   private ClientsService = inject(ClientsService);
   private dialog = inject(MatDialog);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   dataSource = new MatTableDataSource<Client>([]);
   displayedColumns: string[] = [
@@ -296,6 +304,7 @@ export class ClientsPageComponent implements OnInit, AfterViewInit {
       next: (clients) => {
         console.log(`ClientsPageComponent: loaded ${clients.length} clients`);
         this.dataSource.data = clients;
+        this.cdr.markForCheck();
         // Re-assign because they might have been inside an @if that just became true
         setTimeout(() => this.assignPaginatorAndSort());
       },

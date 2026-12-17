@@ -24,7 +24,7 @@ import { SettingsFormService } from './settings-form.service';
           <h1 class="text-2xl font-bold text-on-surface m-0">
             Clinic Settings
           </h1>
-          <p class="text-on-surface-variant opacity-80 mt-1 hidden sm:block">
+          <p class="text-on-surface-variant opacity-80 mt-1">
             Manage clinic branding, contact information, and system preferences.
           </p>
         </div>

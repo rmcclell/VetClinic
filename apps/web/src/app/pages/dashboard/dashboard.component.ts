@@ -33,7 +33,7 @@ import { Patient } from '@vet-clinic/shared-types';
           </div>
           <div>
             <h1 class="text-2xl font-bold text-on-surface m-0">Dashboard</h1>
-            <p class="text-on-surface-variant text-sm hidden sm:block">
+            <p class="text-on-surface-variant text-sm">
               Organize your clinic data
             </p>
           </div>

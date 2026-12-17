@@ -60,7 +60,7 @@ interface Message {
         </div>
         <div>
           <h1 class="text-2xl font-bold text-on-surface m-0">Messages</h1>
-          <p class="text-on-surface-variant text-sm opacity-80 hidden sm:block">
+          <p class="text-on-surface-variant text-sm opacity-80">
             Manage client messages
           </p>
         </div>
